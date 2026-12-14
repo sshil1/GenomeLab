@@ -6,7 +6,7 @@ authors:
   - family-names: Shil
     given-names: Sharadindu
     affiliation: Centre for Laboratory Animal Research and Training, WBLDCL
-version: "1.4.0"
+version: "1.4.1"
 license: MIT
 keywords:
   - livestock

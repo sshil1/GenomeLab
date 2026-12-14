@@ -1,0 +1,38 @@
+GenomeLab 1.4.1 | Scientific Validation and Reproducibility Release
+14 December 2026 | Internal, AI-assisted regression evaluation
+
+Genotype replay in Node 24.24.0 against prepared PLINK inputs
+microbov, 704 animals by 373 allele indicators from 30 microsatellite loci
+262,592 entries including 6,325 missing. Zero discrepancies. 1,865 checks passed.
+synbreedData cattle, 500 bulls by 7,250 SNPs
+3,625,000 entries including 10,000 missing. Zero discrepancies. 36,250 checks passed.
+Alleles were harmonised to BIM A2. Original call percentage tolerance 1e-10
+percentage points. Rounded PLINK report tolerance 5.01e-5. Both metric files
+matched their archived counterparts byte for byte. The cohort reader matched
+29,000 marker values and 500 sample call counts. These are prepared genotypes.
+The 373 indicators are correlated. These tests do not validate phenotypes.
+
+RNA viewer regression from exported tables, adjusted P <= 0.05
+Dataset                  Adjusted only    Also |log2FC| >= 1
+Synthetic demo                      87                   80
+GSE70248                           247                  247
+GSE344020                        7,685                1,646
+The paired study used 15 blocks of two distinct cows. The feeding study had
+two animals per arm. Both TSV row counts and the narrative inside each DOCX
+were checked using the viewer functions. A zero effect cutoff restored all
+primary rows. Display filters do not refit models or recompute adjusted P.
+Chrome preview confirmed example QC, two downloads and the report download.
+
+Synthetic matrix QC, five fresh Node processes per size, AMD EPYC 9V74
+50 samples by 1k, 10k and 100k genes. Median validation times were 16.1,
+80.3 and 684.7 ms. Largest median whole-process peak RSS was 220.5 MiB.
+Timing excludes generation, file input, rendering, alignment and fitting.
+See checks/scale141.tsv for the measurements.
+
+Limitations
+No external replication, new R fit, fresh PLINK conversion, raw read run,
+Firefox test or experimental molecular validation occurred in this patch.
+Prior benchmarks refer to earlier releases. The counts-only branch was
+syntax checked. Verify it with your own references before production use.
+A trio digest confirms identity against a trusted earlier copy. It cannot
+prove correct labels or ploidy in the first copy.

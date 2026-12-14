@@ -1,0 +1,10 @@
+load("raw/microbov.rda")
+x<-attr(microbov,"tab")
+l<-attr(microbov,"loc.fac")
+stopifnot(all(dim(x)==c(704,373)),length(unique(l))==30)
+for(i in unique(l)){tot<-rowSums(x[,l==i]);stopifnot(all(is.na(tot)|tot==2))}
+write.table(x,"matrix.tsv",sep="\t",quote=FALSE,row.names=FALSE,na=".")
+ped<-matrix(c("A A","A C","C C","0 0")[ifelse(is.na(x),4,x+1)],nrow(x))
+write.table(cbind(1,seq_len(nrow(x)),0,0,1,1,ped),"cow.ped",row.names=FALSE,quote=FALSE,col.names=FALSE)
+write.table(data.frame(1,colnames(x),0,seq_len(ncol(x))),"cow.map",row.names=FALSE,quote=FALSE,col.names=FALSE)
+print(sum(is.na(x)))

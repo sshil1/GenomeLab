@@ -1,0 +1,13 @@
+suppressPackageStartupMessages(library(DESeq2))
+x<-as.matrix(read.delim('counts.tsv',row.names=1))
+dat<-data.frame(feed=factor(c("Grain","Grain","Grass","Grass")),row.names=colnames(x))
+dds<-DESeqDataSetFromMatrix(x[rowSums(x)>=10,],dat,~feed)
+dds<-DESeq(dds,sfType='poscounts',minReplicatesForReplace=Inf)
+out<-results(dds,contrast=c('feed','Grass','Grain'),alpha=.05)
+direct<-as.data.frame(out)
+a<-read.delim('results/grass/deseq2.tsv',row.names=1)
+b<-direct[rownames(a),]
+stopifnot(identical(is.na(a),is.na(b)))
+err<-sapply(names(a),function(n)max(abs(a[[n]]-b[[n]]),na.rm=TRUE))
+write.table(data.frame(field=names(err),maximum_error=err),'results/direct.tsv',row.names=FALSE,quote=FALSE,sep='\t')
+stopifnot(max(err)<1e-8)

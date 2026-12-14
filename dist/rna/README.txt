@@ -1,4 +1,4 @@
-GenomeLab 1.4 | Bulk livestock RNA-seq
+GenomeLab 1.4.1 | Bulk livestock RNA-seq
 Dr Sharadindu Shil · CLART, WBLDCL · Exploratory research
 Choose one entry point. Run commands in the extracted directory on Linux. Keep original sample sheets and file checksums. Use independent biological replicates and resolve sample swaps before analysis.
 
@@ -9,7 +9,7 @@ STAR --runMode genomeGenerate --runThreadN 8 --genomeDir STAR_index --genomeFast
 The example overhang assumes 150 bp reads. Set it to read length minus one. Ensure memory and scratch capacity for the chosen reference.
 Create reads.tsv using reads-template.tsv. Supply one row per sample, tab separators and Unix line endings. Use . for read2 on single-end runs. Never mix layouts. File paths are relative to the current working directory or absolute. Confirm library strandedness from the protocol. Set the fourth argument to 0 for unstranded, 1 for stranded or 2 for reverse stranded.
 THREADS=8 bash reads.sh reads.tsv STAR_index genes.gtf 0 Control Heat
-Requires fastp, STAR, samtools, Subread featureCounts, Python 3, R and DESeq2. Uses fastp defaults, STAR coordinate sorting and exon counts by gene_id. Paired counting requires both ends mapped and excludes chimeric fragments. The raw workflow produces work/samples.tsv for two independent groups. For paired subjects or batch effects rerun analyze.R with separately curated metadata and a new output path. Disregard the simple model in that situation.
+Requires fastp, STAR, samtools, Subread featureCounts, Python 3, R and DESeq2. Uses fastp defaults, STAR coordinate sorting and exon counts by gene_id. Paired counting requires both ends mapped and excludes chimeric fragments. The raw workflow produces work/samples.tsv for two independent groups. For matched or batch-adjusted studies, prefix the reads command with COUNTS_ONLY=1 to skip the simple fit. Add subject and/or batch to work/samples.tsv. Keep the original sample and condition columns. Check the count matrix and the amended sheet in the browser before fitting. The worker and R both check rank. A full-rank design does not prove independence.
 Review fastp reports, Log.final.out, flagstat, featureCounts summary, strandedness, replicate consistency and sample identity. No automatic acceptance threshold is implied. Run in a fresh directory. Existing work folders are protected.
 
 2. Raw integer counts

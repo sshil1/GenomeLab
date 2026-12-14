@@ -7,7 +7,7 @@ return id<30&&!r.t.fields.includes('|')?d.flat().map(x=>[x]):d
 }
 function generate(r,py){
 let {t}=r,i=t.id,d=scriptData(r)
-let h='# GenomeLab 1.4 | '+t.name+' | '+r.source+'\n# '+t.method+'\n# '+cite(i)[1]+'\n'
+let h='# GenomeLab 1.4.1 | '+t.name+' | '+r.source+'\n# '+t.method+'\n# '+cite(i)[1]+'\n'
 if(i===31)h+='# Derived input per record: length, ambiguous, GC count.\n'
 if(i===32)h+='# Derived REF, ALT and PASS indicator. Reproduces variant counts, without GT transfer.\n'
 if(i===33)h+='# PCA axis signs may reverse across implementations.\n'

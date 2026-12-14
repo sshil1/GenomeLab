@@ -14,7 +14,7 @@ const lessons=[
 [30,'SNP chip quality control','Three animals have two markers. Marker two is missing in one animal. A dot represents an uncalled genotype.','What is the overall call rate?','83.33%','66.67%','100%','Five of six matrix entries are called.','What is the alternate frequency at marker two for dosages 0, missing and 2?','0.5','0.33','1','Only two animals were called. Two of four copies carry the alternate allele.','0,0\n1,.\n2,2']
 ]
 function education(key){
-if(key==='contact'){page('Contact & feedback','<div class=panel><h2>Prepare a feedback note</h2><p>Download a note to share with the site owner. This form does not send messages. Leave out sample identifiers and confidential data.</p><form><label>Subject<input required maxlength=140></label><label>Message<textarea required rows=6></textarea></label><button class=primary>Download feedback</button></form></div>');$('form').onsubmit=e=>{e.preventDefault();save('GenomeLab-feedback.txt','GenomeLab 1.4\n'+$('form input').value+'\n'+$('textarea').value)};return}
+if(key==='contact'){page('Contact & feedback','<div class=panel><h2>Prepare a feedback note</h2><p>Download a note to share with the site owner. This form does not send messages. Leave out sample identifiers and confidential data.</p><form><label>Subject<input required maxlength=140></label><label>Message<textarea required rows=6></textarea></label><button class=primary>Download feedback</button></form></div>');$('form').onsubmit=e=>{e.preventDefault();save('GenomeLab-feedback.txt','GenomeLab 1.4.1\n'+$('form input').value+'\n'+$('textarea').value)};return}
 }
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let scores=[]

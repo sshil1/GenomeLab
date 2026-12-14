@@ -17,5 +17,6 @@ compareOutput(bench[6],r[1]+' exact P',exactHW(...r[5].split('/').map(Number)),r
 for(let [label,v] of [['Ho',r[6]],['He',r[7]],['MAF',data('qc.frq')[i][4]]])compareOutput(bench[0],r[1]+' '+label,qc.find(z=>z[0]==='SNP '+(i+1)+' · '+label)[1],v,'PLINK 1.9',5.01e-5)
 })
 console.log(tests.length,tests.filter(x=>x.at(-1)!=='PASS'))
+if(tests.length!==32||tests.some(row=>row.at(-1)!=="PASS"))throw Error("Reference comparison failed")
 fs.writeFileSync('dist/evidence/comparison.tsv',[['Analysis','Output','GenomeLab','Reference','Engine','Tolerance','Absolute error','Result'],...tests].map(x=>x.join('\\t')).join('\\n'))
 `)

@@ -1,4 +1,4 @@
-# GenomeLab 1.4 | bulk host RNA-seq | Rscript analyze.R counts.tsv samples.tsv Control Heat results
+# GenomeLab 1.4.1 | bulk host RNA-seq | Rscript analyze.R counts.tsv samples.tsv Control Heat results
 suppressPackageStartupMessages(library(DESeq2))
 args <- commandArgs(TRUE)
 if(length(args)!=5L) stop("Expected counts.tsv samples.tsv reference comparison output_directory")
@@ -22,6 +22,7 @@ keep<-rowSums(x)>=10
 if(!any(keep)) stop("No retained features")
 dir.create(out,recursive=TRUE)
 tab<-function(data,file)write.table(data,file.path(out,file),row.names=FALSE,quote=FALSE,sep="\t",na="NA")
+tab(data.frame(sample=rownames(mm),mm,check.names=FALSE),"design_matrix.tsv")
 tab(data.frame(sample=colnames(x),total=colSums(x),detected=colSums(x>0)), "library_qc.tsv")
 tab(data.frame(gene=rownames(x),retained=keep),"filter.tsv")
 dds<-DESeqDataSetFromMatrix(x[keep,,drop=FALSE],meta,form)
@@ -40,8 +41,8 @@ tab(data.frame(sample=rownames(pc$x),pc$x[,1:2]),"pca.tsv")
 plot(pc$x[,1:2],pch=19,col=c("#1365AA","#DC6920")[meta$condition],xlab=sprintf("PC1 (%.1f%%)",v[1]),ylab=sprintf("PC2 (%.1f%%)",v[2]),main="log2 normalized counts + 1")
 text(pc$x[,1:2],labels=rownames(pc$x),pos=3,cex=.7)
 dev.off()
-writeLines(c(sprintf("GenomeLab 1.4 | DESeq2 %s | %s versus %s",packageVersion("DESeq2"),alt,ref),paste("Design",deparse(form)),sprintf("%d / %d features retained at row sum >= 10",sum(keep),length(keep)),paste("poscounts normalization, negative binomial Wald test, actual dispersion fit",attr(dispersionFunction(dds),"fitType")), "Independent filtering, BH adjusted p <= 0.05. No LFC shrinkage. No automatic outlier replacement.",sprintf("%d adjusted values available, %d significant",sum(!is.na(ans$padj)),sum(ans$padj<=.05,na.rm=TRUE)),capture.output(sessionInfo())),file.path(out,"methods.txt"))
+writeLines(c(sprintf("GenomeLab 1.4.1 | DESeq2 %s | %s versus %s",packageVersion("DESeq2"),alt,ref),paste("Design",deparse(form)),sprintf("%d / %d features retained at row sum >= 10",sum(keep),length(keep)),paste("poscounts normalization, negative binomial Wald test, actual dispersion fit",attr(dispersionFunction(dds),"fitType")), "Independent filtering, BH adjusted p <= 0.05. No LFC shrinkage. No automatic outlier replacement.",sprintf("%d adjusted values available, %d significant",sum(!is.na(ans$padj)),sum(ans$padj<=.05,na.rm=TRUE)),capture.output(sessionInfo())),file.path(out,"methods.txt"))
 # Descriptive sensitivity outputs; retain original model and BH results.
 audit<-data.frame(gene=rownames(dds),positive_libraries=rowSums(counts(dds)>0),tested=!is.na(res$pvalue),adjusted=!is.na(res$padj),primary=res$padj,all_tests_BH=p.adjust(res$pvalue,method="BH",n=sum(!is.na(res$pvalue))))
 tab(audit,"sensitivity.tsv")
-writeLines(c(paste("Input MD5",names(tools::md5sum(args[1:2])),tools::md5sum(args[1:2])),paste("Group sizes",ref,sum(meta$condition==ref),alt,sum(meta$condition==alt)),paste("Detected in only one library among default discoveries",sum(audit$positive_libraries==1 & audit$primary<=.05,na.rm=TRUE)),paste("Calls with BH over all nonmissing raw tests",sum(audit$all_tests_BH<=.05,na.rm=TRUE))),file.path(out,"audit.txt"))
+writeLines(c(paste("Input MD5",names(tools::md5sum(args[1:2])),tools::md5sum(args[1:2])),paste("Residual degrees of freedom",nrow(mm)-ncol(mm)),paste("Group sizes",ref,sum(meta$condition==ref),alt,sum(meta$condition==alt)),paste("Detected in only one library among default discoveries",sum(audit$positive_libraries==1 & audit$primary<=.05,na.rm=TRUE)),paste("Calls with BH over all nonmissing raw tests",sum(audit$all_tests_BH<=.05,na.rm=TRUE))),file.path(out,"audit.txt"))

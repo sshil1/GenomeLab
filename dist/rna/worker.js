@@ -17,6 +17,27 @@ let s=new Map()
 for(let row of map.values()){let k=row[fields.indexOf('subject')];if(!s.has(k))s.set(k,[]);s.get(k).push(row[1])}
 requireValue([...s.values()].every(x=>x.length===2&&new Set(x).size===2),'Use exactly one sample per condition per subject.')
 }
+// Treatment contrasts, one intercept. Retain the R model-matrix check as well.
+const columns=[Array(n).fill(1)]
+for(const key of ['subject','batch','condition'].filter(k=>fields.includes(k))){
+ const values=names.map(id=>map.get(id)[fields.indexOf(key)])
+ const levels=[...new Set(values)]
+ requireValue(levels.length>1,'Remove constant '+key+' from the sample sheet.')
+ for(const level of levels.slice(1)) columns.push(values.map(v=>Number(v===level)))
+}
+requireValue(columns.length<n,'No residual degrees of freedom. Simplify the design or add biological replicates.')
+const pivots=[]
+for(const col of columns){
+ for(const [i,row] of pivots){
+  const factor=col[i]
+  if(factor)for(let j=0;j<n;j++)col[j]-=factor*row[j]
+ }
+ let i=0
+ for(let j=1;j<n;j++)if(Math.abs(col[j])>Math.abs(col[i]))i=j
+ requireValue(Math.abs(col[i])>1e-9,'Confounded design. Check condition, subject and batch before export.')
+ const value=col[i]
+ pivots.push([i,col.map(x=>x/value)])
+}
 let totals=names.map(()=>0),detected=totals.slice(),seen=new Set(),kept=0,sparse=0
 for(let i=0;i<data.length;i++){
 let r=data[i].split('\t'),g=r[0];requireValue(r.length===n+1&&valid(g)&&!seen.has(g),'Check gene identifier, duplicates and width on row '+(i+2))
@@ -25,7 +46,7 @@ for(let j=0;j<n;j++){let v=r[j+1];requireValue(/^\d+$/.test(v)&&+v<=2147483647,'
 if(count>=10){kept++;if(r.slice(1).filter(x=>+x>0).length===1)sparse++}
 }
 requireValue(kept>0&&Math.min(...totals)>0,'Empty library or no genes with at least ten counts in total.')
-return {genes:data.length,sparse,kept,sizes,names,totals,detected,groups:names.map(x=>map.get(x)[1]),design:'~ '+[...['subject','batch'].filter(x=>fields.includes(x)),'condition'].join(' + ')}
+return {residualDF:n-columns.length,genes:data.length,sparse,kept,sizes,names,totals,detected,groups:names.map(x=>map.get(x)[1]),design:'~ '+[...['subject','batch'].filter(x=>fields.includes(x)),'condition'].join(' + ')}
 }
 if(typeof self!=='undefined')self.onmessage=e=>{try{self.postMessage(readQC(...e.data))}catch(x){self.postMessage({error:x.message})}}
 if(typeof module!=='undefined')module.exports=readQC

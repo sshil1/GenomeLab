@@ -123,6 +123,7 @@ return {o,plot:plot.length?plot:null,description,transfer,chart,labels}}
 module12('Conditional paternity exclusion','Each row is an independent locus. Enter the summed reference frequency of all possible paternal alleles given the offspring and known dam (0–1).','0.20\n0.35\n0.15','At each locus the probability that a random unrelated male lacks every possible paternal allele was calculated as (1−p)² under Hardy–Weinberg equilibrium. Independent non-exclusion probabilities were multiplied across loci.','Paternity exclusion · Background',pm(16566769))
 function plinkInput(){
 let f=$('#file');f.multiple=true;f.accept='.bed,.bim,.fam,.txt,.csv,.tsv,.xlsx'
+f.insertAdjacentHTML('beforebegin','<label><input type=checkbox id=verifiedDiploid> PLINK import only · I verified diploid cattle or goat autosomes 1–29 and matching file order.</label>')
 let old=f.onchange
 f.onchange=async e=>{
 let files=[...f.files];if(!files.some(x=>/\.(bed|fam|bim)$/i.test(x.name)))return old(e)
@@ -130,8 +131,12 @@ let a=$('textarea');f.value=''
 try{
 let [b,m,s]=['bed','bim','fam'].map(k=>files.find(x=>x.name.toLowerCase().endsWith('.'+k)))
 check(files.length===3&&b&&m&&s&&new Set(files.map(x=>x.name.slice(0,-4))).size===1&&files.every(x=>x.size<=2e6),'Select matching .bed, .bim and .fam files together, each ≤2 MB.')
+check($('#verifiedDiploid').checked,'Confirm the PLINK data scope and order before loading files.')
 let meta=async f=>{let lines=(await f.text()).trim().split(/\r?\n/);check(lines.every(x=>x.trim().split(/\s+/).length===6),'Each BIM and FAM row must have six fields.');return lines.length}
-a.value=decodeBed(new Uint8Array(await b.arrayBuffer()),await meta(s),await meta(m));a.oninput();$('#source').textContent='PLINK 1 · allele-two dosage'
+const n=await meta(s),k=await meta(m)
+check(n*k<=50000&&k<=200,'Use Study dashboards for larger trios.')
+await scan(files,0,0,()=>{})
+a.value=decodeBed(new Uint8Array(await b.arrayBuffer()),n,k);a.oninput();$('#source').textContent='PLINK 1 · allele-two dosage'
 }catch(err){a.value='';a.oninput();$('.error').textContent=err.message}
 }}
 function draftText(r){return r.edits||[methodsText(r),summary(r),cite(r.t.id).join(' · '),r.t.name+' for '+r.source.toLowerCase()+'. '+(r.labels?.filter(Boolean).length?'Axes show '+r.labels.filter(Boolean).join(' and ')+'. ':'')+(r.t.id>=34?r.description:r.t.note||r.t.method)]}
@@ -139,4 +144,4 @@ function editor(i){let r=historyList[i];return '<details><summary>Edit methods, 
 function editRun(i,j,v){let r=historyList[i];r.edits=draftText(r);r.edits[j]=v}
 const developer='Dr Sharadindu Shil',affiliation='Centre for Laboratory Animal Research and Training',org='West Bengal Livestock Development Corporation Limited'
 function profile(){
-page('Developer & institution','<div class="split identity"><article class=panel><h2>'+developer+'</h2><p>BVSc &amp; AH (Gold Medalist)<br>MVSc (Gold Medalist)</p><h3>Developer · GenomeLab</h3><p>Molecular Biologist and Associate Project Director<br>'+affiliation+' (CLART)<br>'+org+'</p><p>Research interests include Black Bengal goat genomics, SNP genotyping, animal breeding and rumen microbiome analysis.</p><a class=button href="#contact">Contact the developer</a></article><article class=panel><h2>CLART · CG-SPARK</h2><p>CLART Genomics – Sequencing, Precision, Analysis, Research &amp; Knowledge</p><p>'+org+'<br>A Government of West Bengal undertaking<br>Animal Resources Development Department</p><p>B-14, Block B, Buddha Park, Kalyani, West Bengal 741235, India</p><h3>GenomeLab 1.4</h3><p>Teaching and exploratory analysis for livestock researchers. Review assumptions and verify outputs independently before publication. Institutional affiliation identifies the developer’s workplace.</p><p>Calculations and files stay in this browser. Quiz scores use local storage. JSZip handles workbooks and Word reports. Matrix operations use ml-matrix.</p><a href="#guide">Data and methods</a> · <a href="https://wbldc.in/">WBLDCL</a></article></div>')}
+page('Developer & institution','<div class="split identity"><article class=panel><h2>'+developer+'</h2><p>BVSc &amp; AH (Gold Medalist)<br>MVSc (Gold Medalist)</p><h3>Developer · GenomeLab</h3><p>Molecular Biologist and Associate Project Director<br>'+affiliation+' (CLART)<br>'+org+'</p><p>Research interests include Black Bengal goat genomics, SNP genotyping, animal breeding and rumen microbiome analysis.</p><a class=button href="#contact">Contact the developer</a></article><article class=panel><h2>CLART · CG-SPARK</h2><p>CLART Genomics – Sequencing, Precision, Analysis, Research &amp; Knowledge</p><p>'+org+'<br>A Government of West Bengal undertaking<br>Animal Resources Development Department</p><p>B-14, Block B, Buddha Park, Kalyani, West Bengal 741235, India</p><h3>GenomeLab 1.4.1</h3><p>Teaching and exploratory analysis for livestock researchers. Review assumptions and verify outputs independently before publication. Institutional affiliation identifies the developer’s workplace.</p><p>Calculations and files stay in this browser. Quiz scores use local storage. JSZip handles workbooks and Word reports. Matrix operations use ml-matrix.</p><a href="#guide">Data and methods</a> · <a href="https://wbldc.in/">WBLDCL</a></article></div>')}

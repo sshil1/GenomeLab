@@ -1,0 +1,12 @@
+library(edgeR)
+x<-as.matrix(read.delim("counts.tsv",row.names=1))
+g<-factor(c("Grain","Grain","Grass","Grass"))
+design<-model.matrix(~g)
+y<-DGEList(counts=x[rowSums(x)>=10,],group=g)
+y<-calcNormFactors(y)
+y<-estimateDisp(y,design)
+fit<-glmQLFit(y,design)
+a<-glmQLFTest(fit,coef=2)$table
+a$FDR<-p.adjust(a$PValue,"BH")
+write.table(data.frame(gene=rownames(a),a),"results/edge.tsv",quote=FALSE,row.names=FALSE,sep="\t")
+capture.output(sessionInfo(),file="results/edge-session.txt")

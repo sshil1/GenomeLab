@@ -6,6 +6,7 @@ set -euo pipefail
 manifest=$1; index=$2; gtf=$3; strand=$4; threads=${THREADS:-4}
 [[ -r "$manifest" && -r "$gtf" && -r "$index/Genome" && "$threads" =~ ^[1-9][0-9]*$ ]]
 for cmd in STAR samtools fastp featureCounts Rscript python3; do command -v "$cmd" >/dev/null; done
+[[ "${COUNTS_ONLY:-0}" =~ ^[01]$ ]] || exit 1
 mkdir work
 exec > >(tee work/pipeline.log) 2>&1
 STAR --version; samtools --version; featureCounts -v; fastp --version
@@ -42,4 +43,8 @@ with open('work/featurecounts.tsv') as f,open('work/counts.tsv','w') as out:
  print('gene',*samples,sep='\t',file=out)
  for r in rows: print(r[0],*r[6:],sep='\t',file=out)
 PY
+if [[ "${COUNTS_ONLY:-0}" == 1 ]]; then
+ echo "Counts ready. Add subject or batch to work/samples.tsv before fitting."
+ exit 0
+fi
 Rscript "$(dirname "$0")/analyze.R" work/counts.tsv work/samples.tsv "$5" "$6" work/results
