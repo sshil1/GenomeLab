@@ -1,0 +1,7 @@
+const readQC=require('../dist/rna/worker.js'),fs=require('fs')
+let n=100000,m=50,ids=Array.from({length:m},(_,j)=>'S'+j)
+let meta='sample\tcondition\n'+ids.map((s,j)=>s+'\t'+(j<25?'A':'B')).join('\n')
+let text='gene\t'+ids.join('\t')+'\n'+Array.from({length:n},(_,i)=>'g'+i+'\t'+Array(m).fill(i%50).join('\t')).join('\n')
+let start=performance.now(),z=readQC(text,meta,'A','B')
+if(z.genes!==100000||z.kept!==98000||z.totals.some(x=>x!==2450000))throw Error('wrong totals')
+console.log({ms:performance.now()-start,bytes:text.length,rss:process.resourceUsage().maxRSS,node:process.version})

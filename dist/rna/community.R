@@ -1,0 +1,18 @@
+# Rscript community.R taxa.tsv groups.tsv output
+suppressPackageStartupMessages(library(vegan))
+a<-commandArgs(TRUE);stopifnot(length(a)==3,!dir.exists(a[3]))
+d<-read.delim(a[1],check.names=FALSE,row.names=1)
+meta<-read.delim(a[2],check.names=FALSE,row.names=1,colClasses="character")
+stopifnot(ncol(meta)==1,names(meta)[1]=="group",setequal(rownames(d),rownames(meta)),!anyNA(d),!anyNA(meta),all(vapply(d,is.numeric,logical(1))),all(d>=0),all(rowSums(d)>0))
+meta<-meta[rownames(d),,drop=FALSE]
+meta$group<-factor(meta$group)
+stopifnot(nlevels(meta$group)>1,min(table(meta$group))>=3)
+set.seed(1301)
+D<-vegdist(decostand(d,"total"),method="bray")
+p<-adonis2(D~group,data=meta,permutations=999)
+b<-betadisper(D,meta$group,type="median",bias.adjust=TRUE)
+disp<-permutest(b,permutations=999)
+dir.create(a[3])
+capture.output(p,disp,sessionInfo(),file=file.path(a[3],"tests.txt"))
+write.table(data.frame(sample=names(b$distances),distance=b$distances),file.path(a[3],"distances.tsv"),sep="\t",row.names=FALSE,quote=FALSE)
+pdf(file.path(a[3],"dispersion.pdf"));boxplot(b,ylab="Distance to spatial median");dev.off()

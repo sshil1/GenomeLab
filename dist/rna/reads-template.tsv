@@ -1,0 +1,5 @@
+sample	condition	read1	read2
+C1	Control	C1_R1.fastq.gz	C1_R2.fastq.gz
+C2	Control	C2_R1.fastq.gz	C2_R2.fastq.gz
+H1	Heat	H1_R1.fastq.gz	H1_R2.fastq.gz
+H2	Heat	H2_R1.fastq.gz	H2_R2.fastq.gz

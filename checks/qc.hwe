@@ -1,0 +1,10 @@
+ CHR  SNP     TEST   A1   A2                 GENO   O(HET)   E(HET)            P 
+   1   m1      ALL    C    A             20/44/32   0.4583   0.4922       0.5351
+   1   m1      AFF    C    A                0/0/0      nan      nan            1
+   1   m1    UNAFF    C    A             20/44/32   0.4583   0.4922       0.5351
+   1   m2      ALL    C    A             12/34/50   0.3542   0.4217       0.1441
+   1   m2      AFF    C    A                0/0/0      nan      nan            1
+   1   m2    UNAFF    C    A             12/34/50   0.3542   0.4217       0.1441
+   1   m3      ALL    A    C             21/52/23   0.5417   0.4998       0.5397
+   1   m3      AFF    A    C                0/0/0      nan      nan            1
+   1   m3    UNAFF    A    C             21/52/23   0.5417   0.4998       0.5397
