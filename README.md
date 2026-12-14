@@ -20,3 +20,7 @@ The benchmark scripts test specific numerical properties. Computational candidat
 ## Rights
 
 Original software is distributed under the MIT licence in LICENSE. JSZip and ml-matrix retain their own notices in dist/jszip-license.txt and dist/matrix-license.txt. External records, scientific datasets and software dependencies remain subject to their respective terms. No institutional trademarks or endorsement rights are granted. The public source edition omits the hosted edition's logos and hosting configuration.
+
+## Version 1.4
+
+The QC dashboard scans diploid autosomal SNP-major PLINK trios in background blocks. The RNA-seq workflow adds audit and sensitivity tables. Use the 1.3 archive for historical benchmarks. The 1.4 check uses the current checkout with scan.cjs after the original benchmark runs. Extract dist/evidence/livestock.zip and follow BENCHMARK.md. Associated data sources include synbreedData cattle and NCBI GEO GSE344020. The paired contrast is observational. Data from either study must be cited independently of this software.

@@ -17,15 +17,15 @@ let s=new Map()
 for(let row of map.values()){let k=row[fields.indexOf('subject')];if(!s.has(k))s.set(k,[]);s.get(k).push(row[1])}
 requireValue([...s.values()].every(x=>x.length===2&&new Set(x).size===2),'Use exactly one sample per condition per subject.')
 }
-let totals=names.map(()=>0),detected=totals.slice(),seen=new Set(),kept=0
+let totals=names.map(()=>0),detected=totals.slice(),seen=new Set(),kept=0,sparse=0
 for(let i=0;i<data.length;i++){
 let r=data[i].split('\t'),g=r[0];requireValue(r.length===n+1&&valid(g)&&!seen.has(g),'Check gene identifier, duplicates and width on row '+(i+2))
 seen.add(g);let count=0
 for(let j=0;j<n;j++){let v=r[j+1];requireValue(/^\d+$/.test(v)&&+v<=2147483647,'Require raw nonnegative integers. Check row '+(i+2));count+=+v;totals[j]+=+v;if(+v)detected[j]++}
-if(count>=10)kept++
+if(count>=10){kept++;if(r.slice(1).filter(x=>+x>0).length===1)sparse++}
 }
 requireValue(kept>0&&Math.min(...totals)>0,'Empty library or no genes with at least ten counts in total.')
-return {genes:data.length,kept,sizes,names,totals,detected,groups:names.map(x=>map.get(x)[1]),design:'~ '+[...['subject','batch'].filter(x=>fields.includes(x)),'condition'].join(' + ')}
+return {genes:data.length,sparse,kept,sizes,names,totals,detected,groups:names.map(x=>map.get(x)[1]),design:'~ '+[...['subject','batch'].filter(x=>fields.includes(x)),'condition'].join(' + ')}
 }
 if(typeof self!=='undefined')self.onmessage=e=>{try{self.postMessage(readQC(...e.data))}catch(x){self.postMessage({error:x.message})}}
 if(typeof module!=='undefined')module.exports=readQC

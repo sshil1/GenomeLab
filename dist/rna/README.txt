@@ -1,4 +1,4 @@
-GenomeLab 1.3 | Bulk livestock RNA-seq
+GenomeLab 1.4 | Bulk livestock RNA-seq
 Dr Sharadindu Shil · CLART, WBLDCL · Exploratory research
 Choose one entry point. Run commands in the extracted directory on Linux. Keep original sample sheets and file checksums. Use independent biological replicates and resolve sample swaps before analysis.
 
@@ -26,3 +26,5 @@ https://doi.org/10.1186/s13059-014-0550-8
 https://doi.org/10.1093/bioinformatics/bts635
 https://doi.org/10.1093/bioinformatics/btt656
 https://doi.org/10.1093/bioinformatics/bty560
+
+The subject column can encode a matched pair of distinct animals. Use the same pair ID for exactly one animal in each group. Do not enter a unique animal ID per row in that column. Inspect audit.txt for input fingerprints, replication and sparse hits. sensitivity.tsv reports nonzero library counts and BH values computed on the full set of nonmissing raw tests as a sensitivity check. The primary analysis still uses independent filtering.
