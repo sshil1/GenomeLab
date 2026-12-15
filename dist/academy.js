@@ -54,7 +54,7 @@ return [{l,k:3,g},{l,k:8,g},{l:q,k:3,g,calc:true},{l:q,k:8,g,method:true}]
 function academy(key){
 if(key==='quiz')return quiz()
 if(key==='about')return profile()
-if(key==='contact'){education(key);$('.panel').insertAdjacentHTML('afterbegin','<h2>'+developer+'</h2><p>Associate Project Director · CLART, Kalyani<br><a href="mailto:apd.ss@wbldc.co.in">apd.ss@wbldc.co.in</a> · <a href="#about">Developer profile</a></p>');return}
+if(key==='contact'){education(key);$('.panel').insertAdjacentHTML('afterbegin','<h2>'+developer+'</h2><p>Independent developer of GenomeLab<br><a href="https://github.com/sshil1/GenomeLab/issues">Contact via GitHub Issues</a> · <a href="#about">Developer profile</a></p>');return}
 let learn=key==='learn'
 page(learn?'Learn bioinformatics':'Case studies','<p>'+(learn?'50 worked lessons with questions, explanations and linked analyses.':'Explore the <a href="#studies">four livestock benchmarks</a> or use these 30 synthetic teaching cases. Select Analyze to open each dataset, then run the calculation.')+'</p><div class=flex><input type=search aria-label="Search topics" placeholder="Search topics"><select id=domain aria-label="Filter topic"><option value="-1">All topics</option>'+groups.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select><a class="button primary" href="#quiz">Practice quiz</a><a class=button href="#datasets">Datasets</a></div><br><div class=grid></div>')
 function show(){

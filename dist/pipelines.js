@@ -104,10 +104,10 @@ $('#reset').onclick=()=>{$('#minbp').value=75;$('#maxbp').value=180;$('#diff').v
 }catch(e){box.textContent=e.message}}
 
 function validationPage(){
-screen('validation','Validation & citation',publicationStats()+`<div class="panel"><div class=eyebrow>GenomeLab 1.4.1 · CLART / CG-SPARK</div><h2>Scientific validation · 1.4.1</h2><p>Internal regression checks cover genotype decoding, input rejection and RNA result summaries. The matched cohort yields 7,685 calls at adjusted P ≤ 0.05 and 1,646 after the additional |log₂FC| ≥ 1 filter. Both tables are available in the RNA viewer.</p><a href="evidence/validation-141.txt" download>Download validation record</a><h2>External cattle benchmarks</h2><p>Historical 1.3 benchmarks · developer-run tests on public data. Separate laboratory review is pending.</p>
+screen('validation','Validation & citation',publicationStats()+`<div class="panel"><div class=eyebrow>GenomeLab 1.4.1 · Benchmark archive</div><h2>Scientific validation · 1.4.1</h2><p>Internal regression checks cover genotype decoding, input rejection and RNA result summaries. The matched cohort yields 7,685 calls at adjusted P ≤ 0.05 and 1,646 after the additional |log₂FC| ≥ 1 filter. Both tables are available in the RNA viewer.</p><a href="evidence/validation-141.txt" download>Download validation record</a><h2>External cattle benchmarks</h2><p>Historical 1.3 benchmarks · developer-run tests on public data. Separate laboratory review is pending.</p>
 ${infoTable(['Dataset','Scale','Result'],[['synbreedData cattle','500 bulls × 7,250 SNPs','All 3,625,000 entries matched'],['PLINK 1.9 and source call rates','36,250 checks','All within tolerance'],['GSE344020','15 matched pairs','20,472 genes tested'],['DESeq2 and edgeR QL','5% FDR','7,685 and 6,892 calls · 6,752 shared']])}
 <p>Matched blocks represent different cows. The two fits used the same count filter. Overlap measures agreement, not biological accuracy.</p>
-<div class=flex><a href="https://rdrr.io/cran/synbreedData/man/cattle.html">Cattle data</a><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE344020">GSE344020</a><a href="evidence/livestock.zip" download>Download livestock benchmark</a></div></div><div class=panel><h2>Original 1.3 checks</h2>
+<div class=flex><a href="https://rdrr.io/cran/synbreedData/man/cattle.html">Cattle data</a><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE344020">GSE344020</a><a href="evidence/livestock.zip" download>Download livestock benchmark</a></div></div><div class=panel><h2>Original 1.3 checks</h2><p>The unmodified historical engine is preserved in the <a href="https://doi.org/10.5281/zenodo.25196404">1.4.1 archive</a> under dist/evidence/reproduce.zip.</p>
 ${infoTable(['Scope','Observed result','Limit of evidence'],[
 ['R and vegan','20 of 20 outputs within 10⁻⁸','Selected example outputs only'],
 ['PLINK 1.9','12 of 12 within 0.0000501','Printed precision, three markers'],
@@ -116,9 +116,9 @@ ${infoTable(['Scope','Observed result','Limit of evidence'],[
 ['Count import','5 million cells checked in Node.js','Browser speed and memory vary'],
 ['qPCR','30 RefSeq transcripts screened','No genome-wide or experimental validation']
 ])}
-<div class=flex><a href="evidence/comparison.tsv" download>Comparison table</a><a href="evidence/transcripts.tsv" download>Transcript manifest</a><button id=proof class=primary>Original 1.3 evidence ZIP</button></div></div>
+<div class=flex><a href="evidence/comparison.tsv" download>Comparison table</a><a href="evidence/transcripts.tsv" download>Transcript manifest</a><button id=proof class=primary>Historical check tables ZIP</button></div></div>
 <div class=panel><h2>Report your analysis</h2><p>Record the software version, input accessions, sample exclusions, model terms, contrast and filter settings. Cite the original datasets and statistical engines.</p><div class=flex><a href="#cite">Cite GenomeLab</a><a href="#reproduce">Reproduce the checks</a><a href="#downloads">Get the evidence</a></div></div>`)
-zipButton($('#proof'),['comparison.tsv','transcripts.tsv','vegan.txt','counts-check.tsv','reproduce.zip','SHA256SUMS'].map(x=>'evidence/'+x).concat(['rna/methods.txt','rna/diagnostics.pdf','rna/deseq2.tsv','rna/counts.tsv','rna/samples.tsv','evidence/v13/analyze.R','evidence/v13/reads.sh']),'GenomeLab-1.3-evidence')
+zipButton($('#proof'),['comparison.tsv','transcripts.tsv','vegan.txt','counts-check.tsv','SHA256SUMS'].map(x=>'evidence/'+x).concat(['rna/methods.txt','rna/diagnostics.pdf','rna/deseq2.tsv','rna/counts.tsv','rna/samples.tsv','evidence/v13/analyze.R','evidence/v13/reads.sh']),'GenomeLab-1.3-tables')
 }
 
 function studyQC(){

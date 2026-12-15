@@ -28,3 +28,9 @@
 @media(max-width:960px){.footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.footgrid section:first-child{grid-column:1/-1}.statgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:660px){.pubgrid{grid-template-columns:1fr}.footgrid{gap:24px 14px}.statgrid a{padding:9px;font-size:13px}.pubnav{gap:10px 14px}.pubfoot{font-size:13px}}
 @media print{.pubnav,.pubfoot{display:none}.pubgrid{display:block}.panel{break-inside:avoid}}
+
+header{border-top:4px solid #008780}
+.brand img,.wordmark img{display:block;max-width:100%;height:auto}
+.brand{flex-shrink:0}
+.identity .profilemark{width:215px;max-width:100%;height:auto;float:none;margin:0 0 18px;display:block}
+@media(max-width:620px){.brand img{width:162px}}

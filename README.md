@@ -1,6 +1,6 @@
 # GenomeLab 1.4.2
 
-Independently developed by Dr Sharadindu Shil. CLART is the developer’s professional affiliation. No institutional endorsement is implied.
+Independently developed by Dr Sharadindu Shil.
 
 Documentation release, 15 December 2026. [Open the site](https://genomelab-helixlab.wildboat2.chatgpt.site) · [Benchmark archive 1.4.1](https://doi.org/10.5281/zenodo.25196404). This edition adds research navigation, citations, a documentation centre and four interactive case studies. Analytical engines and the 1.4.1 Linux workflow are unchanged. Cite the exact edition and underlying tools used. No separate DOI is assigned here to 1.4.2. See dist/publication for the tables and guidance. Verify static files inside dist with sha256sum -c SHA256SUMS.
 
@@ -15,7 +15,7 @@ Open http://127.0.0.1:8080 in a modern browser. The HTTP server supplies static 
     node test.cjs
     node checks/scale.cjs
 
-Use Node 24. The archived engine for the external cattle benchmarks is dist/evidence/reproduce.zip. Verify its SHA-256 before reuse.
+Use Node 24. For historical cattle benchmarks, obtain dist/evidence/reproduce.zip from the unmodified 1.4.1 archive and place it at that relative path in a working copy. Verify its SHA-256 before reuse.
 
     35821d05b9010971f778fdd134d8a7485323c5ae7d429ce721ab4ab9ec3eacef
 

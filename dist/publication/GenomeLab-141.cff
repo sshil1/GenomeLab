@@ -5,7 +5,6 @@ title: "GenomeLab: An Integrated Web-Based Bioinformatics Platform for Reproduci
 authors:
   - family-names: Shil
     given-names: Sharadindu
-    affiliation: Centre for Laboratory Animal Research and Training, WBLDCL
 version: "1.4.1"
 license: MIT
 keywords:

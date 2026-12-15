@@ -1,5 +1,5 @@
 GenomeLab 1.4.2 | Quick reference | 15 December 2026
-Dr Sharadindu Shil, CLART, WBLDCL
+Dr Sharadindu Shil
 
 Local launch
 Extract the GitHub publication-1.4.2 source. In the project root run

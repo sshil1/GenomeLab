@@ -1,5 +1,5 @@
 GenomeLab 1.4.1 | Bulk livestock RNA-seq
-Dr Sharadindu Shil · CLART, WBLDCL · Exploratory research
+Dr Sharadindu Shil · Exploratory research
 Choose one entry point. Run commands in the extracted directory on Linux. Keep original sample sheets and file checksums. Use independent biological replicates and resolve sample swaps before analysis.
 
 1. Raw reads
