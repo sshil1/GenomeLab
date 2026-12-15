@@ -21,3 +21,36 @@ jobs:
           echo "$url"
           curl --retry 3 --max-time 35 -fsSL "$url" -o "$RUNNER_TEMP/public.html" -w '%{http_code} %{content_type}\n'
           cmp AnimalPower/index.html "$RUNNER_TEMP/public.html"
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: AnimalPower
+      - name: Numerical regression and synthetic records
+        run: |
+          node AnimalPower/test.cjs
+          node AnimalPower/benchmark.cjs
+      - name: Original PDF checks in Chromium
+        working-directory: AnimalPower
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node browser-check.cjs
+          python3 - <<'PY'
+          import zipfile, xml.etree.ElementTree as ET
+          for ext in ['docx','xlsx','zip']:
+              with zipfile.ZipFile('review/review.'+ext) as f:
+                  assert f.testzip() is None
+                  for n in f.namelist():
+                      if n.endswith(('.xml','.rels')): ET.fromstring(f.read(n))
+                  if ext=='zip': assert sum(n.endswith('.pdf') for n in f.namelist())==6
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fictional-review
+          path: AnimalPower/review
+          if-no-files-found: warn
