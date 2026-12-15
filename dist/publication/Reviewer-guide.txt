@@ -33,3 +33,6 @@ Rscript dist/rna/analyze.R replication/feeding/counts.tsv replication/feeding/sa
 Rscript dist/rna/analyze.R replication/livestock/scripts/counts.tsv replication/livestock/scripts/samples.tsv Control Ketosis new_matched
 
 Compare design matrices and reference levels. Align by unique gene ID. Report missingness and absolute differences by column (baseMean, log2FoldChange, lfcSE, stat, pvalue, padj) and discordant selections. Record R session details. A new analysis is not included in the submission replay. Do not overwrite archived outputs.
+
+GenomeLab web edition 1.4.2
+https://genomelab.shilbioinformatics.in/

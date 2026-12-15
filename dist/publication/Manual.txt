@@ -41,3 +41,6 @@ the tool-specific limits. If a script fails, retain the full error and
 version. Report issues without uploading personal or sensitive data.
 https://github.com/sshil1/GenomeLab/issues
 Research use only. See Privacy, Disclaimer and Terms in the footer.
+
+GenomeLab web edition 1.4.2
+https://genomelab.shilbioinformatics.in/
