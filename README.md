@@ -1,5 +1,7 @@
 # GenomeLab
 
+[Open GenomeLab](https://genomelab.shilbioinformatics.in/) · [Web edition source](https://github.com/sshil1/GenomeLab/tree/publication-1.4.2) · [Archived benchmark release 1.4.1](https://doi.org/10.5281/zenodo.25196404)
+
 GenomeLab is a browser-based livestock genomics workbench with downloadable Linux analysis scripts. Run from the repository root with Python 3.
 
     python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
