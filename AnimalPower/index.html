@@ -1,0 +1,245 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnimalPower · Study planning & IAEC forms</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#123749;font:15px/1.55 system-ui}header{background:#103749;color:white;padding:23px 5vw}header b{font-size:26px;letter-spacing:-1px}header span{color:#8be0c9}header div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}button,select,input,textarea{font:inherit;border:1px solid #cad8da;border-radius:7px;background:white;padding:10px;color:inherit;max-width:100%}button{background:#08786a;color:white;cursor:pointer;font-weight:600;border:none}button:hover{background:#07544b}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:25px}nav button{color:#214456;background:#e2ebeb}nav .on,nav button:hover{background:#103749;color:white}main{max-width:1200px;margin:auto;padding:26px 4vw}h1,h2{font-family:Georgia;font-weight:400;line-height:1.18}h1{font-size:clamp(30px,4vw,44px);margin:17px 0}h2{font-size:25px;margin:6px 0 14px}small{font-size:13px;color:#53717a}article,details{min-width:0;padding:22px;background:white;border:1px solid #dfe7e6;border-radius:14px;margin-bottom:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{font-size:13px;font-weight:600;display:grid;gap:6px}textarea,input,select{width:100%;font-weight:400;font-size:15px}textarea{min-height:80px}.full{grid-column:1/-1}summary{cursor:pointer;font-weight:650}summary+div{margin-top:17px}.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nums div,.notice{background:#eaf6f2;padding:14px;border-radius:9px;font-size:13px}.nums strong{display:block;font-size:32px;color:#057566}.warn{background:#fff3dc;padding:12px;color:#754816;border-radius:7px}a{color:#087466}#bar{font-size:14px;padding:10px 0;color:#b8ecdc}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d9e4e5;padding:8px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}#sheet{position:relative;background:white;overflow:hidden;margin-top:12px}canvas{display:block;width:100%}#sheet span{position:absolute;color:#003585;white-space:pre;line-height:1;cursor:move;background:#e3f5ff66;touch-action:none;font-family:Helvetica,Arial}#sheet span:hover{outline:1px dashed teal}#tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#tools select{width:auto}#tools input{width:70px}#pdfmsg{white-space:pre-wrap}#audit{overflow-wrap:anywhere}button:disabled{opacity:.5}section[hidden],[hidden]{display:none!important} @media(max-width:760px){.grid,.fields{grid-template-columns:1fr}article,details{padding:14px}main{padding:16px 3vw}}@media print{header,nav,.noPrint,#tools,#sheet,#pdfmsg,button,section{display:none!important}#forms,#audit{display:block!important}article{border:0}tr{break-inside:avoid}}
+</style>
+<header><div><b>Animal<span>Power</span></b><div><button onclick="download(new Blob([offline],{type:&#39;text/html&#39;}),&#39;AnimalPower.html&#39;)">Download app</button><button onclick="save()">Save project</button><button onclick="$('restore').click()">Open project</button><input type=file id=restore hidden accept=".json"></div></div><div id=bar></div></header>
+<main><nav id=nav></nav>
+<section id=calc><h1>How many animals does the study need?</h1><p>Plan independent units first. Use the results across your IAEC documents.</p>
+<div class=grid><article><h2>Study assumptions</h2><div class=fields id=inputs></div><p class=warn id=demo>Teaching example loaded. Replace illustrative assumptions and confirm your design before exporting.</p><button onclick="tab(1)">Continue to protocol →</button></article><article><h2>Planned enrolment</h2><div id=result></div><h2>Specimen workload</h2><div class=fields id=bios></div><p id=work></p><small>Maximum workload assumes each animal contributes at each occasion. Technical replicates do not increase independent n. Separate terminal cohorts require separate plans.</small></article></div></section>
+<section id=protocol hidden><h1>Protocol record</h1><p>Enter details once. Counts and justification are linked to the calculator. Use N/A with an explanation where appropriate.</p><div id=record></div><button onclick="tab(2)">Prepare forms →</button></section>
+<section id=forms hidden><div class=noPrint><h1>Official PDF workspace</h1><article>
+<label>Document<select id=which><option>Form B</option><option>Protocol checklist</option><option>Meeting minutes</option><option>Rodent study declaration</option><option>Member biodata</option><option>Statistical annexure</option></select></label>
+<p id=guidance></p><div id=loadbox><a id=original target=_blank rel=noopener>Get original CCSEA PDF ↗</a><p>Choose the original blank PDF below if automatic loading is blocked by the government server. Only use official blank templates. Review blue labels, drag to reposition, and click a blank area to add a selected field. Long responses appear in the appended schedule.</p><input id=upload type=file accept="application/pdf"></div><p><label><input type=checkbox style="width:auto;justify-self:start" id=confirm> I have reviewed the study inputs, proposed animal count and field positions. The output is for review and signature.</label></p><button id=export>Generate populated PDF</button> <button onclick="window.print()">Print data schedule</button>
+<div id=pdfmsg class=warn role=status></div></article></div>
+<div id=tools><button id=prev>‹</button><b id=page></b><button id=next>›</button><select id=pick></select><input id=font type=number min=5 max=18 value=9 aria-label="Font size"><button id=remove>Remove selected</button><button id=reset>Reset positions</button></div><div id=sheet></div>
+<article id=audit></article></section>
+<section id=learn hidden><h1>Design guide & references</h1>
+<article><h2>Choose the unit and analysis</h2><p>Identify what can be assigned independently. For diet given to a whole cage, use the cage and SD between cage means. For maternal allocation, consider the dam or litter. A count of litter members alone may exclude dams, so reconcile all animals separately. Allow for shared housing. Equal-sized clusters analysed as independent summaries only are supported.</p>
+<p>Two groups assumes equal numbers and common variance. Paired compares two observations on each independent unit using the SD of changes. One sample uses a fixed reference. Balanced one-way ANOVA tests the global null, not individual contrasts. Use design-specific methods for factorial interactions, mixed models, survival, binary outcomes, unequal allocation and omics.</p></article>
+<article><h2>How to interpret power</h2><p>Power is the probability of detecting a prespecified alternative under the model. Justify a biologically relevant difference and use a comparable SD, not SEM. Repeat with less favourable assumptions. Avoid post hoc power based on the observed difference. Specify primary outcomes and control multiplicity.</p>
+<p>Two-sided t-tests use squared t as noncentral F with df (1, 2n−2) and noncentrality n d²/2 for two groups, or (1, n−1) and n d² for paired and one sample. ANOVA uses df (k−1, k(n−1)) and kn f² where f is the population SD of the expected means divided by within-group SD. Independent normal errors are assumed. Power uses the Poisson mixture of beta probabilities. Family alpha is divided by the test count. The smallest qualifying integer n is found up to 10,000 per arm. Enrolment rounds n/(1−loss) up per arm. This does not guarantee retention.</p>
+<p>Benchmark at alpha 0.05 and 80% power with zero attrition: d=0.5 gives 64 per independent group or 34 pairs. Verify critical calculations independently in <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html">R</a> before use.</p></article>
+<article><h2>Before submission</h2><p>Consider replacement alternatives, reduce unnecessary duplication and refine welfare monitoring with the veterinarian. Document randomisation, masking, exclusions, humane endpoints, evidence and all approvals. Confirm current formats, routes, signatures and supporting records with your institution. This independent tool does not grant approval or submit proposals.</p>
+<p><a href="https://ccsea.gov.in/Content/53_1_FORMS.aspx">CCSEA forms</a> · <a href="https://ccsea.gov.in/Content/113_1_SubmissionofResearchProtocols.aspx">Submission instructions</a> · <a href="https://eda.nc3rs.org.uk/experimental-design-unit">NC3Rs</a> · <a href="https://norecopa.no/education-training/">Norecopa</a> · <a href="https://arriveguidelines.org/">ARRIVE</a> · <a href="https://www.taconic.com/resources/animal-research-sample-size-calculation">Taconic</a></p>
+<p><a href="https://doi.org/10.1038/nmeth.2738">Power and sample size</a> · <a href="https://doi.org/10.1038/nrn3475">Button et al.</a> · <a href="https://doi.org/10.1016/j.bbi.2023.06.012">Ankeny et al.</a></p></article></section>
+<small>AnimalPower · Research preview · No submission service. Save before closing. Project files are unencrypted. PDF tools load from public CDNs. Use an institutionally reviewed local copy before entering confidential records.</small></main>
+<script>
+const offline="<!doctype html>"+document.documentElement.outerHTML;
+function lg(x){let a=0;while(x<12){a-=Math.log(x);x++}return a+(x-.5)*Math.log(x)-x+.9189385332046727+(1/12-(1/360-1/(1260*x*x))/(x*x))/x}
+function B(x,a,b){
+if(x>(a+1)/(a+b+2))return 1-B(1-x,b,a)
+let c=1,d=1/(1-(a+b)*x/(a+1)),h=d
+for(let i=1;i<=300;i++){let m=a+2*i
+for(let q of [i*(b-i)*x/((m-1)*m),-(a+i)*(a+b+i)*x/(m*(m+1))]){d=1/(1+q*d);c=1+q/c;h*=d*c}
+if(Math.abs(d*c-1)<1e-12)return h*Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log1p(-x))/a}
+throw Error("Numerical limit")}
+function power(n,k,f,alpha){
+let a=k===1?.5:(k-1)/2,b=k*(n-1)/2,u=k*n*f*f/2,l=0,r=1
+for(let i=0;i<52;i++){let x=(l+r)/2;if(B(x,a,b)<1-alpha)l=x;else r=x}
+if(u>5000)throw Error("Effect outside numerical range")
+let s=0
+for(let j=Math.max(0,Math.floor(u-10*Math.sqrt(u+1)));j<=u+10*Math.sqrt(u+1)+15;j++)s+=Math.exp(-u+j*Math.log(u)-lg(j+1))*(1-B(r,a+j,b))
+if(!Number.isFinite(s))throw Error("Numerical error")
+return Math.min(1,s)}
+function plan(x){
+function num(key,min,max,int=false){let v=+x[key];if(!String(x[key]??'').trim()||!Number.isFinite(v)||v<min||v>max||int&&!Number.isInteger(v))throw Error("Check "+key+" ("+min+" to "+max+")");return v}
+let k=x.design==='Two groups'?2:1,sd=num('SD',1e-8,1e8),f,desc
+if(x.design==='ANOVA'){
+let m=x.means.split(',');if(m.length<3||m.length>20||m.some(v=>!v.trim()||!isFinite(+v)))throw Error("Enter 3 to 20 expected means")
+k=m.length;let avg=m.reduce((a,b)=>a+Number(b),0)/k
+f=Math.sqrt(m.reduce((s,z)=>s+(z-avg)**2,0)/k)/sd;desc="means "+m.join(', ')+", f = "+f.toFixed(3)
+}else{let d=num('difference',1e-8,1e8)/sd;f=k===2?d/2:d;desc="difference "+x.difference+", d = "+d.toFixed(3)}
+if(!(f>0&&f<=10))throw Error("Check the effect size")
+let a=num('alpha',.001,.2)/num('tests',1,100,true),P=n=>power(n,k,f,a),n,goal
+if(x.mode==='Find sample size'){goal=num('target',50,99.9)/100;let lo=1,hi=2
+while(P(hi)<goal){if(hi===10000)throw Error("Over 10,000 units per arm");hi=Math.min(10000,hi*2)}
+while(hi-lo>1){let mid=Math.floor((hi+lo)/2);if(P(mid)>=goal)hi=mid;else lo=mid}n=hi}else n=num('available',2,10000,true)
+let loss=num('loss',0,80),m=x.unit==='Animal'?1:num('members',1,1000,true),en=Math.ceil(n*100/(100-loss)-1e-10),per=m*en,total=per*k,p=P(n),vis=num('visits',1,1000,true),spec=total*vis*num('types',1,100,true),wells=spec*num('replicates',1,100,true)
+let summary=x.design+(k===1?' (two-sided t-test)':k===2?' (two-sided pooled t-test)':' (balanced global F-test)')+' for '+(x.endpoint||'[endpoint pending]')+', '+desc+', '+(x.design==='Paired'?'SD of changes ':'SD ')+sd+'. Per-test alpha '+Number(a.toPrecision(5))+(goal?', target '+x.target+'%':', fixed design')+'. With '+n+' analysable units per arm, prospective power is '+(p*100).toFixed(2)+'%. Allowing '+loss+'% unit loss gives '+en+' units per arm ('+x.unit+', '+m+' animal(s) per unit), '+k+' arm(s), '+total+' animals proposed. Evidence: '+(x.evidence||'[pending]')+'.'
+return {k,n,en,per,total,p,spec,wells,summary,P,goal}}
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let x={"design":"Two groups","SD":5,"difference":5,"alpha":0.05,"tests":1,"mode":"Find sample size","target":80,"loss":10,"unit":"Animal","visits":2,"types":1,"replicates":2,"means":"10,15,20","members":1,"available":10},R,rows=[],doc=0,version=0
+const fields={
+'Institution and research':['inst|Establishment','address|Address','reg|Registration number','registered|Registration date','valid|Valid until','breeder|Breeder, address and registration','house|Housing location','site|Study site and registration','duration|Duration','category|Research type','title|Project title','id|Protocol number','fund|Funding address and proof','start|Start date','end|End date','plan|Study plan and annexure*','place|Place'],
+'Investigator and staff':['pi|Investigator','role|Designation','dept|Department','tel|Telephone','email|Email','exp|Qualifications and animal experience*','team|Authorised personnel, contacts, roles and experience*','co|Co-PI details and experience*','head|Institution head'],
+'Animal requirements':['species|Species','strain|Strain','age|Age and weight','sex|Sex allocation','days|Housing days','years|Year labels and counts, e.g. 2027=20,2028=18','groups|Arm names in order, comma separated','why|8a · Need for animals*','alt|8b · In vitro alternatives*','choice|8c · Species rationale*','local|8e · Prior local studies*','repeat|8f · Need to repeat*','refs|8g · Other studies and references*'],
+'Procedures and welfare':['stress|9a · Procedures and distress','inject|9b · Injection record','blood|9c · Blood collection','radiation|9d · Radiation','drug|9e · Compound information','pain|10 · Pain relief restrictions and rationale','surgery|11 · Survival surgery status and procedures','staff|11b · Surgical personnel','care|11c · Recovery care','repeatS|11d · Repeated surgery rationale','reuse|12a · Reuse','rehab|12b · Rehabilitation','euth|12c · Euthanasia if applicable','waste|12d · Disposal','transport|13 · Transport','haz|14 · Hazard categories and approval references'].map(a=>a+'*'),
+'Checklist and IAEC record':['ref|Institute reference','status|Status and accreditation','worktype|Research classification','nom|Main and link nominees, addresses and appointment changes*','committee|Approved composition and affiliations*','attached|Signed minutes attached?','rec|Recorded IAEC recommendation','ibsc|IBSC review','rcgm|RCGM review','inspect|Facility inspection and approval','trade|Import or export','signed|PI declaration attached?','sanction|Recorded sanction, species and period','meeting|Meeting number','date|Meeting date and time','venue|Venue','agenda|Agenda and minutes*','capacity|Housing capacity','recommended|Actual number recommended','decision|Decision and remarks','attendance|Attendees, one name and role per line*'],
+'Rodent data, if applicable':['prior|Prior rodent study?','period|Period','doses|Historical doses','death|Deaths?','dead|Number of deaths','reason|Timing and reasons*','need|Was a rat study required? Explain absence*','exempt|Justify if unnecessary*','extra|Additional information*'],
+'Member biodata':['member|Member name','gender|Gender','dob|Birth date','ageNow|Current age','addr|Correspondence and institution','office|Office phone','mobile|Mobile','home|Residence phone','mail|Member email','academic|Degrees, subjects, years and institutions*','jobs|Experience, duration, roles and institutions*','research|Animal handling, duration and specialisation*']}
+let sets=Object.values(fields).map(s=>s.map(z=>z.split('|')[0])),labels={count:'Proposed animals',summary:'Form B 8(d) - justification',allocation:'Form B 7(d) - allocation',samples:'Specimen workload'}
+function field(k,l,opts){labels[k]=l.replace('*','');return '<label id="L'+k+'" class="'+(l.endsWith('*')?'full':'')+'">'+labels[k]+(opts?'<select id="'+k+'">'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>':l.endsWith('*')?'<textarea id="'+k+'"></textarea>':'<input id="'+k+'">')+'</label>'}
+$('inputs').innerHTML=[['mode','Solve for',['Find sample size','Find power']],['design','Comparison',['Two groups','Paired','One sample','ANOVA']],['unit','Independent unit',['Animal','Cage','Litter']],['members','Animals per unit'],['endpoint','Primary outcome*'],['difference','Relevant difference'],['means','Expected means'],['SD','Within-group SD'],['alpha','Family alpha'],['tests','Primary tests'],['target','Target power (%)'],['available','Analysable n per arm'],['loss','Unit loss (%)'],['evidence','Source for effect, SD and loss*']].map(z=>field(...z)).join('')
+$('bios').innerHTML=field('visits','Occasions per animal')+field('types','Specimen types')+field('replicates','Technical repeats')
+$('record').innerHTML=Object.entries(fields).map(([name,s],i)=>'<details '+(!i?'open':'')+'><summary>'+name+'</summary><div class=fields>'+s.map(z=>field(...z.split('|'))).join('')+'</div></details>').join('')
+const ids=Object.keys(labels).filter(k=>$(k)&&$(k).matches('input,select,textarea'))
+function sync(){for(let k of ids)$(k).value=x[k]??'';update()}
+for(let k of ids)$(k).oninput=()=>{x[k]=$(k).value;update()}
+const tabs=['calc','protocol','forms','learn']
+$('nav').innerHTML=['01  Power & samples','02  Protocol','03  CCSEA forms','Methods & sources'].map((t,i)=>'<button onclick="tab('+i+')">'+t+'</button>').join('')
+function tab(i){tabs.forEach((id,j)=>{$(id).hidden=i!==j;$('nav').children[j].className=i===j?'on':''});if(i===2)loadPDF();window.scrollTo(0,0)}
+function update(){
+$('confirm').checked=false;version++
+$('Lmembers').hidden=x.unit==='Animal';$('Lmeans').hidden=x.design!=='ANOVA';$('Ldifference').hidden=x.design==='ANOVA';$('Ltarget').hidden=x.mode==='Find power';$('Lavailable').hidden=!$('Ltarget').hidden
+$('LSD').firstChild.nodeValue=x.design==='Paired'?'SD of paired differences':x.design==='One sample'?'Observation SD':'Common within-group SD'
+try{R=plan(x);let {k,n,en,per,total,p,spec,wells,summary,P}=R
+$('bar').textContent=k+' arm(s)  •  '+per+' animals per arm  •  '+total+' proposed in total'
+let mx=Math.max(4,Math.min(10000,Math.floor(n*1.6))),points=[]
+for(let i=0;i<=32;i++){let j=Math.round(2+i*(mx-2)/32);try{points.push((35+340*(j-2)/(mx-2))+','+(145-130*P(j)))}catch{break}}
+$('result').innerHTML='<div class=nums>'+[[n,'Analysable units / arm'],[per,'Animals / arm'],[total,'Proposed animals'],[(100*p).toFixed(2)+'%','Prospective power']].map(([v,t])=>'<div><strong>'+v+'</strong>'+t+'</div>').join('')+'</div><svg viewBox="0 0 400 180" width="100%"><path d="M35 15V145H375 M35 41H375" stroke="#b3cfcb" fill="none"/><polyline points="'+points.join(' ')+'" stroke="#078777" stroke-width="3" fill="none"/><circle cx="'+(35+340*(n-2)/(mx-2))+'" cy="'+(145-130*p)+'" r="5" fill="#d48722"/><g font-size="11"><text x="4" y="43">80%</text><text x="35" y="162">2</text><text x="120" y="162">Analysable units per arm</text><text x="375" text-anchor="end" y="162">'+mx+'</text></g></svg><p class=notice>'+esc(summary)+'</p>'
+$('work').textContent=spec+' specimens · '+wells+' technical measurements'
+}catch(e){R=null;$('bar').textContent='Calculation pending';$('result').textContent=e.message;$('work').textContent=''}
+schedule();paint()}
+function mapped(x,R,doc){
+let {k,n,per,total,summary,spec,wells}=R
+let names=(x.groups||'').split(','),years=(x.years||'').split(',').map(y=>y.trim().split('='))
+let valid=years.every(y=>y.length===2&&/^\d{4}$/.test(y[0])&&/^\d+$/.test(y[1]))&&years.reduce((s,y)=>s+Number(y[1]),0)===total&&new Set(years.map(y=>y[0])).size===years.length
+let allocation=Array.from({length:k},(_,i)=>(names[i]?.trim()||'Arm '+(i+1))+' = '+per).join('; ')+'; total '+total+'. '+(valid?x.years:'Year allocation pending')
+let data={...x,count:String(total),allocation,summary,samples:spec+' specimens, '+wells+' measurements'}
+let keys=[[...sets.slice(0,4).flat(),'count','allocation','summary','samples','sanction','date','rec'],['title','inst','address','reg','valid','ref','status','worktype','nom','committee','attached','rec','ibsc','rcgm','inspect','pi','role','exp','co','breeder','species','strain','age','sex','count','allocation','trade','signed'],['inst','address','reg','meeting','date','venue','agenda','title','id','species','capacity','count','recommended','decision','attendance'],['pi','head',...sets[5]],['inst',...sets[6]],['title','pi','endpoint','species','count','allocation','summary','samples']][doc]
+return {rows:keys.map(k=>[k,labels[k],String(data[k]||'')]),valid}}
+function schedule(){
+let item=R?mapped(x,R,doc):{rows:[],valid:false};rows=item.rows
+$('audit').innerHTML='<h2>'+esc($('which').selectedOptions[0].text)+' · Review schedule</h2>'+(rows.length?(!item.valid&&[0,1,5].includes(doc)?'<p class=warn>Enter year totals matching the proposal in Animal requirements.</p>':'')+'<table>'+rows.map(([k,l,v])=>'<tr><th>'+esc(l)+'</th><td>'+esc(v||'—')+'</td></tr>').join('')+'</table>':'Correct the calculator inputs.')
+$('pick').innerHTML=rows.filter(r=>r[2]).map(([k,l])=>'<option value="'+k+'">'+esc(l)+'</option>').join('')
+}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function save(){download(new Blob([JSON.stringify({version:1,x,positions})],{type:'application/json'}),'AnimalPower.json')}
+const files=['New Form BFeb_2022.pdf','CHECK LIST.pdf','Proforma for Submission of Minutes of IAEC Meeting.pdf','Rodent study declaration form.pdf','Biodata format for IAEC members 28012022.pdf']
+const urls=files.map(f=>'https://ccsea.gov.in/WriteReadData/userfiles/file/'+encodeURIComponent(f))
+const notes=['Section II 7(d) and 8(d) link to the allocation and statistical schedule. The certificate on page 7 is reserved for authorised entries.','The procurement row uses the proposed animal total. Confirm the other entries against the supporting documents.','Only the proposed count is linked. Enter the actual recommendation separately. Check quorum and original attendance signatures. One proposal per generated schedule.','For applicable large-animal regulatory work. Historical rodent deaths and study records must never be inferred from prospective enrolment.','Independent of the animal calculation. Use original ink consent and date.','This supplement supports Form B and is not an official template.']
+const anchors=[
+[['inst','name and address of establishment'],['reg','registration number and date'],['breeder','name address and registration'],['house','place where the animals'],['site','place where the experiment'],['duration','date and duration'],['category','type of research']],
+[['title','thesis title'],['pi','a name'],['role','b designation'],['dept','dept div'],['tel','telephone'],['email','email'],['exp','experience in lab'],['fund','funding source'],['start','date of initiation'],['end','date of completion'],['plan','describe details of study']],
+[['species','species and strain'],['age','age and weight'],['sex','gender'],['count','number to be used'],['days','number of days each'],['summary','estimated number'],['why','why is animal usage'],['choice','particular species']],
+[],[],[['pi','name of investigator']],[]]
+const check=[['title','title of the protocol'],['inst','name and address of the institute'],['reg','registration no'],['status','status of institute'],['worktype','type of research'],['nom','name address of'],['committee','composition of iaec'],['rec','recommendations of iaec'],['ibsc','recommendation of institutional'],['rcgm','recommendations of review'],['inspect','date of last inspection'],['pi','name of the pi'],['co','name of the co'],['count','source of procurement'],['trade','information regarding import'],['signed','signed declaration']]
+const other=[[],[],[['inst','name and address'],['reg','registration number'],['date','date and time'],['venue','venue'],['agenda','item no 1'],['count','proposed']], [['prior','has the toxicity'],['period','time period'],['doses','doses used'],['death','die during'],['dead','how many'],['reason','how many days'],['extra','additional information']], [['member','name'],['gender','gender'],['dob','date of birth'],['ageNow','age as on'],['addr','correspondence address'],['office','telephone office'],['mobile','mobile number'],['home','telephone residence'],['mail','email'],['inst','member of the iaec']]]
+let cache={},positions={},current=0,token=0,view,selected,libs
+function lib(src){return new Promise((ok,no)=>{let s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('PDF tools blocked. Open the downloaded HTML in an internet-connected browser.'));document.head.append(s)})}
+async function dependencies(){
+if(!libs)libs=Promise.all([lib('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'),lib('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js')]).then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'}).catch(e=>{libs=null;throw e})
+await libs}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+function locate(lines,i,d,W,H){
+let a=d===0?anchors[i]:d===1?check:i===0?other[d]:[]
+let out=[]
+for(let [key,phrase] of a||[]){
+let line=lines.find(l=>norm(l.s).includes(norm(phrase)))
+if(!line){if(key==="count"||key==="summary")out.push({key,left:W*(d===2 ? .56 : .74),top:H*(d===2 ? .43 : d===1 ? .79 : key==="count" ? .19 : .42),size:8});continue}
+let left=Math.max(line.end+4,W*.49),top=line.y-8
+if(d===1)left=W*.62
+if(d===2&&key==='count'){
+let header=lines.filter(l=>norm(l.s).includes('proposed')&&l.x>W*.42&&l.x<W*.69).sort((a,b)=>b.x-a.x)[0]
+left=header?header.x:W*.56;top=(header?header.y:line.y)+27
+}
+if(d===2&&key!=='count')left=W*.46
+if(d===4||d===3)left=Math.min(line.end+5,W*.71)
+if(left>W-63){left=W*.73;top+=11}
+out.push({key,left,top,size:8})}
+return out}
+async function loadPDF(file){
+let t=++token,d=doc;view=null;selected=null
+$('sheet').replaceChildren();$('tools').hidden=true;$('loadbox').hidden=d===5;$('guidance').textContent=notes[d];$('original').href=urls[d]||'#';$('confirm').checked=false
+$('pdfmsg').textContent=d===5?'Review the statistical schedule below.':'Opening original PDF…'
+if(d===5)return
+try{
+await dependencies()
+if(!cache[d]||file){
+let buf
+if(file)buf=await file.arrayBuffer()
+else{let res=await fetch(urls[d],{credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error('No template');buf=await res.arrayBuffer()}
+if(buf.byteLength>10000000)throw Error('Select the blank official PDF.')
+let pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise
+let txt=(await (await pdf.getPage(1)).getTextContent()).items.map(l=>l.str).join(' ')
+if(pdf.numPages!==[7,1,2,1,1][d]||!norm(txt).includes(['formb','checklist','minutes','toxicity','biodata'][d]))throw Error('Template mismatch. Check the blank PDF and version.')
+if(t!==token)return
+cache[d]={pdf,buf};if(file&&positions[d]?.changed)delete positions[d]
+}
+let {pdf}=cache[d]
+if(!positions[d]){
+let pages=[]
+for(let i=0;i<pdf.numPages;i++){
+let pg=await pdf.getPage(i+1),v=pg.getViewport({scale:1}),lines=[]
+for(let l of (await pg.getTextContent()).items){
+if(!l.str.trim())continue
+let [x,y]=v.convertToViewportPoint(l.transform[4],l.transform[5]),last=lines.at(-1)
+if(last&&Math.abs(last.y-y)<2&&x-last.end<14&&x>=last.x){last.s+=' '+l.str;last.end=x+l.width}
+else lines.push({s:l.str,x,y,end:x+l.width})
+}
+pages.push(locate(lines,i,d,v.width,v.height))
+}positions[d]=pages}
+if(t!==token)return
+let pg=await pdf.getPage(current+1),v=pg.getViewport({scale:1}),big=pg.getViewport({scale:1.6}),c=document.createElement('canvas')
+c.width=big.width;c.height=big.height
+await pg.render({canvasContext:c.getContext('2d'),viewport:big}).promise
+if(t!==token)return
+view=v;$('sheet').replaceChildren(c);$('tools').hidden=false;$('page').textContent=(current+1)+' / '+pdf.numPages
+$('pdfmsg').textContent='Check every page. Positions are estimated from the PDF text. Select a field and click to place it if missing. The appended schedule holds complete answers.'
+paint()
+}catch(e){if(t===token)$('pdfmsg').textContent=String(e.message).includes('fetch')?'Automatic loading unavailable. Download the original above, then select it here.':e.message}}
+function content(o,W){
+let value=rows.find(r=>r[0]===o.key)?.[2]||''
+if(!value)return ''
+if(o.key==='summary')return 'See annex 8(d)'
+if(o.key==='count')return value
+if(value.length*o.size*.62>W-o.left-23||value.includes('\n')||value.length>34)return 'See annex'
+return value}
+function paint(){
+if(!view)return
+let box=$('sheet');box.querySelectorAll('span').forEach(e=>e.remove())
+for(let o of positions[doc][current]){
+let s=document.createElement('span');s.textContent=content(o,view.width);if(!s.textContent)continue
+s.style.left=o.left/view.width*100+'%';s.style.top=o.top/view.height*100+'%';s.style.fontSize=o.size*box.clientWidth/view.width+'px';s.title=labels[o.key];if(o===selected)s.style.outline='1px solid teal'
+s.onpointerdown=e=>{e.preventDefault();selected=o;$('pick').value=o.key;$('font').value=o.size;s.setPointerCapture(e.pointerId);let X=e.clientX,Y=e.clientY,L=o.left,T=o.top
+s.onpointermove=z=>{o.left=Math.max(0,Math.min(view.width-24,L+(z.clientX-X)*view.width/box.clientWidth));o.top=Math.max(0,Math.min(view.height-16,T+(z.clientY-Y)*view.height/box.clientHeight));s.style.left=o.left/view.width*100+'%';s.style.top=o.top/view.height*100+'%';$('confirm').checked=false;version++}
+s.onpointerup=()=>{s.onpointermove=null;paint()}}
+box.append(s)}}
+$('sheet').onclick=e=>{if(!view||e.target.tagName!=='CANVAS'||!$('pick').value)return
+let a=positions[doc][current],key=$('pick').value
+selected={key,left:e.offsetX*view.width/e.target.clientWidth,top:e.offsetY*view.height/e.target.clientHeight,size:Math.min(18,Math.max(5,+$('font').value||9))}
+positions[doc][current]=a.filter(o=>o.key!==key).concat(selected);version++;$('confirm').checked=false;paint()}
+$('font').onchange=()=>{if(selected){selected.size=Math.min(18,Math.max(5,+$('font').value||9));version++;$('confirm').checked=false;paint()}}
+$('remove').onclick=()=>{positions[doc][current]=positions[doc][current].filter(o=>o!==selected);selected=null;version++;$('confirm').checked=false;paint()}
+$('reset').onclick=()=>{delete positions[doc];version++;loadPDF()}
+$('prev').onclick=()=>{if(current){current--;loadPDF()}}
+$('next').onclick=()=>{if(current+1<cache[doc].pdf.numPages){current++;loadPDF()}}
+$('upload').onchange=e=>{let f=e.target.files[0];if(f){current=0;delete cache[doc];loadPDF(f)}e.target.value=''}
+$('which').onchange=()=>{doc=$('which').selectedIndex;current=0;version++;schedule();loadPDF()}
+window.addEventListener('resize',paint)
+$('export').onclick=async()=>{
+let ver=version,d=doc
+try{
+if(!R||!$('confirm').checked)throw Error('Review the calculation and tick the confirmation before exporting.')
+if(d<5&&!view)throw Error('Open the correct PDF first.')
+if([0,1,2,5].includes(d)&&!mapped(x,R,d).valid)throw Error('Enter matching year totals in Protocol > Animal requirements.')
+if(d<3&&!positions[d][d===0?2:0].some(o=>o.key==='count'))throw Error('Place Proposed animals on the prescribed page using the field menu.')
+if(d===0&&!positions[0][2].some(o=>o.key==='summary'))throw Error('Place the 8(d) reference on page 3.')
+await dependencies()
+let pdf=d===5?await PDFLib.PDFDocument.create():await PDFLib.PDFDocument.load(cache[d].buf.slice(0)),font=await pdf.embedFont(PDFLib.StandardFonts.Helvetica)
+let blue=PDFLib.rgb(.02,.17,.4)
+if(d<5)pdf.getPages().forEach((pg,i)=>{
+let {width,height}=pg.getSize()
+for(let o of positions[d][i]){let text=content(o,width);if(!text)continue
+if(o.left+font.widthOfTextAtSize(text,o.size)>width||o.top+o.size>height)throw Error('Move '+labels[o.key]+' inside page '+(i+1))
+pg.drawText(text,{x:o.left,y:height-o.top-o.size*.86,size:o.size,font,color:blue})}})
+let pg,y
+function fresh(){pg=pdf.addPage([595,842]);y=792;pg.drawText('AnimalPower   /   '+$('which').selectedOptions[0].text+'   /   Review annex',{x:40,y,size:13,font,color:blue});y-=29}
+function line(s,size){if(y<48)fresh();pg.drawText(s,{x:40,y,size,font});y-=size+5}
+fresh()
+for(let [k,l,v] of rows){if(y<88)fresh();line(l,10);for(let a of (v||'[pending]').replaceAll('\t',' ').split(/\r?\n/)){let s='';for(let c of a){if(font.widthOfTextAtSize(s+c,10)>507){line(s,10);s=''}s+=c}line(s,10)}y-=6}
+let bytes=await pdf.save()
+if(ver!==version||!$('confirm').checked)throw Error('Design changed. Review again.')
+download(new Blob([bytes],{type:'application/pdf'}),'AnimalPower_'+['FormB','Checklist','Minutes','Rodent','Biodata','Statistics'][d]+'.pdf')
+$('pdfmsg').textContent='Review PDF generated. Verify all fields, attachments and signatures before use.'
+}catch(e){$('pdfmsg').textContent=e.message+(e.message.includes('encode')?' Use Latin characters supported by Helvetica.':'')}}
+$('restore').onchange=async e=>{try{let file=e.target.files[0];if(!file)return;if(file.size>2000000)throw Error()
+let z=JSON.parse(await file.text());if(z.version!==1||!z.x)throw Error()
+let pos={}
+for(let i=0;i<5;i++){let a=z.positions?.[i];if(!Array.isArray(a)||a.length!==[7,1,2,1,1][i])continue
+pos[i]=a.map(page=>page.filter(o=>Object.hasOwn(labels,o.key)&&[o.left,o.top,o.size].every(Number.isFinite)&&o.left>=0&&o.top>=0&&o.size>=5&&o.size<=18))}
+x=Object.fromEntries(ids.map(k=>[k,String(z.x[k]??'')]))
+view=null;positions=pos;sync();tab(0)
+}catch{alert('Invalid project file')}e.target.value=''}
+sync();tab(0)
+</script></html>
