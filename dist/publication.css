@@ -1,0 +1,30 @@
+.pubfoot{background:#0a2544;padding:44px 0 20px;color:#c0d5e7;font-size:14px}
+.footgrid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:32px}
+.pubfoot a{display:block;color:#dcecfb;margin:0 0 6px;line-height:1.5}
+.pubfoot a:hover,.pubfoot a:focus{color:#70e4cd;text-decoration:underline}
+.pubfoot h3{color:white;font-size:16px;margin:3px 0 15px}
+.pubfoot .wordmark{font-size:24px;letter-spacing:-.7px;font-weight:750;line-height:1.1;color:white}
+.wordmark span{color:#70e4cd}
+.pubfoot p{color:#c0d5e7;margin:13px 0}
+.footline,.pubnav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.footline{justify-content:space-between;margin-top:26px;border-top:1px solid #38526d;padding-top:18px;font-size:13px}
+.pubnav{margin:10px 0 20px;font-size:15px}
+.pubnav a[aria-current]{color:#076d67;border-bottom:2px solid}
+.pub a:hover{text-decoration:underline}
+.pub .panel{margin:0 0 16px;overflow-wrap:anywhere}
+.pub .panel h2{font-size:21px;letter-spacing:-.35px}
+.pub .eyebrow{color:#066764;margin-bottom:12px}
+.pubgrid,.statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.statgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.statgrid a{background:white;padding:14px;border-radius:10px;border:1px solid #dbe4f0}
+.statgrid strong{display:block;color:#102747;font-size:clamp(18px,2vw,27px)}
+.stats p{margin:14px 0 24px}
+.pub summary{cursor:pointer;font-weight:600}
+.pub details p{margin:12px 0 0}
+.pub pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4fa;padding:16px;color:#173452}
+#studyControl{background:#f1f7fa;border-radius:12px;padding:18px;margin:20px 0;color:#103956}
+#studyControl :is(input,progress,select,output){display:block;width:100%;accent-color:#067c74;margin:10px 0}
+#studyControl output{font-weight:650}
+@media(max-width:960px){.footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.footgrid section:first-child{grid-column:1/-1}.statgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:660px){.pubgrid{grid-template-columns:1fr}.footgrid{gap:24px 14px}.statgrid a{padding:9px;font-size:13px}.pubnav{gap:10px 14px}.pubfoot{font-size:13px}}
+@media print{.pubnav,.pubfoot{display:none}.pubgrid{display:block}.panel{break-inside:avoid}}

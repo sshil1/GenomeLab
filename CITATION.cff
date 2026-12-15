@@ -6,10 +6,11 @@ authors:
   - family-names: Shil
     given-names: Sharadindu
     affiliation: Centre for Laboratory Animal Research and Training, WBLDCL
-version: "1.4.1"
+version: "1.4.2"
 license: MIT
 keywords:
   - livestock
   - genomics
   - transcriptomics
   - bioinformatics
+url: "https://github.com/sshil1/GenomeLab/tree/publication-1.4.2"

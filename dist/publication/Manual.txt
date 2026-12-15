@@ -1,0 +1,43 @@
+GenomeLab 1.4.2 | Quick reference | 15 December 2026
+Dr Sharadindu Shil, CLART, WBLDCL
+
+Local launch
+Extract the GitHub publication-1.4.2 source. In the project root run
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+Open http://127.0.0.1:8080/ in a modern browser. Use Ctrl+C to stop.
+Opening an HTML file directly can prevent workers and downloads from working.
+
+Start a session
+Use Tools to search the catalogue. Open Example datasets to inspect inputs.
+Replace the example with your own data using the tool's field order. Check
+headers and units. See the Formula sheet for methods and references. Run
+the analysis and check the results against the data and assumptions.
+Export reports before reloading. Downloaded files remain on your device.
+
+Genotype quality checks
+Use Study dashboards with three matching PLINK files. Confirm diploid
+autosomes, marker identity, allele orientation and animal labels. Save file
+digests with the analysis. A digest can detect a later change but cannot
+confirm the initial sample identity. Review missingness before pooling.
+
+Expression results
+Inspect the demonstration table in RNA-seq. At adjusted P <= 0.05 the demo
+has 87 calls. Adding |log2 fold change| >= 1 leaves 80. Set the cutoff to
+zero to recover 87. Download both lists. The viewer does not fit a model.
+For counts and sample designs see rna/README.txt. The Linux scripts are
+unchanged from 1.4.1 and run in your own computing environment.
+
+Research documentation
+Livestock studies uses precomputed summaries. Each tab links to its source.
+Validation displays the scope and limits of each internal check. Use
+Reproducibility for comparator versions and expected outputs. Keep your
+release ID, reference datasets, sample exclusions and thresholds.
+Use Charts for plotting and the figure builder to arrange existing figures.
+Always inspect report text, labels and units before sharing.
+
+Troubleshooting
+Check input format, missing data and unique IDs. For large inputs review
+the tool-specific limits. If a script fails, retain the full error and
+version. Report issues without uploading personal or sensitive data.
+https://github.com/sshil1/GenomeLab/issues
+Research use only. See Privacy, Disclaimer and Terms in the footer.

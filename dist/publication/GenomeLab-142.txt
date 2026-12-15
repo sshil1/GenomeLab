@@ -1,0 +1,1 @@
+Shil S. GenomeLab: An Integrated Web-Based Bioinformatics Platform for Reproducible Livestock Genomics, Transcriptomics and Molecular Research. Version 1.4.2. 2026. https://github.com/sshil1/GenomeLab/tree/publication-1.4.2

@@ -1,0 +1,11 @@
+panel	metric	comparisons	max_error	tolerance
+microbov	HWE	373	4.93681413935e-05	5.01e-05
+microbov	He	373	4.9775552377e-05	5.01e-05
+microbov	Ho	373	4.99274310594e-05	5.01e-05
+microbov	MAF	373	4.98567335243e-05	5.01e-05
+microbov	call_pct	373	0.0	1e-10
+synbreedData	HWE	7250	4.99731256897e-05	5.01e-05
+synbreedData	He	7250	5e-05	5.01e-05
+synbreedData	Ho	7250	4.98997995992e-05	5.01e-05
+synbreedData	MAF	7250	4.99999999999e-05	5.01e-05
+synbreedData	call_pct	7250	0.0	1e-10

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the exact GenomeLab release used in your research."
+type: software
+title: "GenomeLab: An Integrated Web-Based Bioinformatics Platform for Reproducible Livestock Genomics, Transcriptomics and Molecular Research"
+authors:
+  - family-names: Shil
+    given-names: Sharadindu
+    affiliation: Centre for Laboratory Animal Research and Training, WBLDCL
+version: "1.4.2"
+license: MIT
+keywords:
+  - livestock
+  - genomics
+  - transcriptomics
+  - bioinformatics
+url: "https://github.com/sshil1/GenomeLab/tree/publication-1.4.2"

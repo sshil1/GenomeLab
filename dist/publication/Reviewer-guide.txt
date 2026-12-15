@@ -1,0 +1,35 @@
+GenomeLab 1.4.1 | Reviewer guide
+https://doi.org/10.5281/zenodo.25196404
+https://github.com/sshil1/GenomeLab/tree/v1.4.1
+Commit 7aa8cd1680db1ba314b730d4020025af9de123c6
+Source tree 30bd1315e5ad6b46f32112e22dd956481b79e5af
+
+Download the 1.4.1 archive from Zenodo and extract it. The following directions are for that archived version. The website documentation edition is 1.4.2.
+
+A. Offline smoke test
+From the extracted GenomeLab-1.4.1 folder, use Node 24, Bash and Python 3.
+
+node test.cjs
+node checks/compare.cjs checks
+node checks/validation.cjs
+bash -n dist/rna/reads.sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+
+Open http://127.0.0.1:8080 and use the RNA viewer example. Expect 87 genes at adjusted P ≤ 0.05 and 80 with the additional absolute log2 fold change minimum of 1. Reset the minimum to zero and verify 87. Stop the server with Ctrl+C. Shell syntax checking does not execute the reads workflow.
+
+B. External-data replay
+Use a clean Linux working copy. Follow README.md under Reproducing the external-data comparisons, including the original G variable for the archived engine, then switch G to the release. This path needs network access and the specified external packages. Preserve checksums and all logs. Stop on a changed input. The prepared study files used in the submission checks are not bundled. The study and b14 shorthand refer to the feeding and matched comparisons.
+
+From the release root, set SUP to the absolute path of a working copy of dist/publication from version 1.4.2. After completing the README comparisons, run
+
+python "$SUP/summarize.py" replication/feeding/results replication/livestock/scripts/results
+python "$SUP/thresholds.py" replication/feeding/results/grass/deseq2.tsv replication/livestock/scripts/results/paired/deseq2.tsv
+
+Read Tables S3 and S4 for the comparison targets. Expect 1,865 and 36,250 marker comparisons and zero genotype mismatches. At the default effect cutoff expect 247 and 1,646 retained. Compare numbers instead of plot-file bytes across plotting environments. For Table S2 run bash checks/scale141.sh on a copy of the release. Timings depend on hardware.
+
+C. Fresh fit, separate from the archived comparison
+After the previous steps, from the release root and with new output paths, use
+Rscript dist/rna/analyze.R replication/feeding/counts.tsv replication/feeding/samples.tsv Grain Grass new_feeding
+Rscript dist/rna/analyze.R replication/livestock/scripts/counts.tsv replication/livestock/scripts/samples.tsv Control Ketosis new_matched
+
+Compare design matrices and reference levels. Align by unique gene ID. Report missingness and absolute differences by column (baseMean, log2FoldChange, lfcSE, stat, pvalue, padj) and discordant selections. Record R session details. A new analysis is not included in the submission replay. Do not overwrite archived outputs.

@@ -1,4 +1,6 @@
-# GenomeLab
+# GenomeLab 1.4.2
+
+Documentation release, 15 December 2026. [Open the site](https://genomelab-helixlab.wildboat2.chatgpt.site) · [Benchmark archive 1.4.1](https://doi.org/10.5281/zenodo.25196404). This edition adds research navigation, citations, a documentation centre and four interactive case studies. Analytical engines and the 1.4.1 Linux workflow are unchanged. Cite the exact edition and underlying tools used. No separate DOI is assigned here to 1.4.2. See dist/publication for the tables and guidance. Verify static files inside dist with sha256sum -c SHA256SUMS.
 
 GenomeLab is a browser-based livestock genomics workbench with downloadable Linux analysis scripts. Run from the repository root with Python 3.
 

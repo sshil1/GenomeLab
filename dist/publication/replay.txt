@@ -1,0 +1,15 @@
+v24.24.0
+30 demos and interpretations, 37 invalid inputs and 3 reference cases passed
+Workbench, transfers, PCA, rejection and script generation passed
+1.2 numeric checks, PLINK decoding, input rejection and course integrity passed
+32 []
+Design, counts, marker validation and trio integrity passed
+dist/rna/deseq2.tsv TSV and Word 87 80 zero threshold 87
+../../replay/study/deseq2.tsv TSV and Word 247 247 zero threshold 247
+../../replay/b14/deseq2.tsv TSV and Word 7685 1646 zero threshold 7685
+Shell syntax check passed
+15 December 2026 | Internal checks, no independent replication
+Prepared microbov and synbreedData genotype replays: zero mismatches and zero failed comparisons.
+Both genotype metric tables matched the archived tables byte for byte.
+Cohort reader: 29,000 marker summaries and 500 sample counts checked.
+RNA checks use previously fitted DESeq2 tables. No fresh model fit.
