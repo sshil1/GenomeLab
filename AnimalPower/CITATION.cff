@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite this version as a research software release candidate. Include the repository revision used."
+title: "AnimalPower: study planning and IAEC documentation"
+type: software
+authors:
+  - name: "AnimalPower contributors"
+version: "1.0.0-rc.1"
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/sshil1/GenomeLab"
+url: "https://github.com/sshil1/GenomeLab/tree/main/AnimalPower"
+commit: "6a151797f0bf20ae5d692eac1dd383c39a218fe1"
+keywords:
+  - statistical power
+  - experimental design
+  - animal research
+  - sample size
