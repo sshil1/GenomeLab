@@ -20,7 +20,7 @@ The design assistant suggests a supported method based on outcome and structure.
 
 ## Evidence and reproducibility
 
-From the repository root run `node AnimalPower/test.cjs` followed by `node AnimalPower/benchmark.cjs`. The latter rewrites benchmark.csv. Both scripts were evaluated in a JS environment with file access supplied by a test harness. The results cover a fixed grid, not every possible input. See [the manuscript draft](SoftwareX.md) for assumptions and limitations. For full PDF tests use Node 22 or newer, run `npm install --no-save --ignore-scripts playwright@1.56.1` inside a clean copy of AnimalPower, `npx playwright install chromium`, and `node browser-check.cjs`. Review the generated screenshots and PDFs manually. The browser suite needs network access. No successful end-to-end browser run is recorded yet.
+From the repository root run `node AnimalPower/test.cjs` followed by `node AnimalPower/benchmark.cjs`. The latter rewrites benchmark.csv. Both scripts were evaluated in a JS environment with file access supplied by a test harness. The results cover a fixed grid, not every possible input. See [the validation record](VALIDATION.md) for assumptions and limitations. For full PDF tests use Node 22 or newer, run `npm install --no-save --ignore-scripts playwright@1.56.1` inside a clean copy of AnimalPower, `npx playwright install chromium`, and `node browser-check.cjs`. Review the generated screenshots and PDFs manually. The browser suite needs network access. No successful end-to-end browser run is recorded yet.
 
 ## Release status
 
