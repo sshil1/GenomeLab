@@ -1,0 +1,23 @@
+name: AnimalPower public preview check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['AnimalPower/index.html', '.github/workflows/animalpower.yml']
+permissions:
+  contents: read
+jobs:
+  public-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: AnimalPower
+      - name: Verify public HTML against committed bytes
+        run: |
+          url="https://rawcdn.githack.com/$GITHUB_REPOSITORY/$GITHUB_SHA/AnimalPower/index.html"
+          echo "$url"
+          curl --retry 3 --max-time 35 -fsSL "$url" -o "$RUNNER_TEMP/public.html" -w '%{http_code} %{content_type}\n'
+          cmp AnimalPower/index.html "$RUNNER_TEMP/public.html"
