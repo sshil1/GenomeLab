@@ -1,0 +1,874 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnimalPower · Study planning & IAEC forms</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#123749;font:16px/1.55 system-ui}header{background:#103749;color:white;padding:23px 5vw}header b{font-size:26px;letter-spacing:-1px}header span{color:#8be0c9}header div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}button,select,input,textarea{font:inherit;border:1px solid #cad8da;border-radius:7px;background:white;padding:10px;color:inherit;max-width:100%}button{background:#08786a;color:white;cursor:pointer;font-weight:600;border:none}button:hover{background:#07544b}nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:25px}nav button{color:#214456;background:#e2ebeb}nav .on,nav button:hover{background:#103749;color:white}main{max-width:1200px;margin:auto;padding:26px 4vw}h1,h2{font-family:Georgia;font-weight:400;line-height:1.18}h1{font-size:clamp(30px,4vw,44px);margin:17px 0}h2{font-size:25px;margin:6px 0 14px}small{font-size:13px;color:#53717a}article,details{min-width:0;padding:22px;background:white;border:1px solid #dfe7e6;border-radius:14px;margin-bottom:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{font-size:13px;font-weight:600;display:grid;gap:6px}textarea,input,select{width:100%;font-weight:400;font-size:15px}textarea{min-height:80px}.full{grid-column:1/-1}summary{cursor:pointer;font-weight:650}summary+div{margin-top:17px}.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nums div,.notice{background:#eaf6f2;padding:14px;border-radius:9px;font-size:13px}.nums strong{display:block;font-size:32px;color:#057566}.warn{background:#fff3dc;padding:12px;color:#754816;border-radius:7px}a{color:#087466}#bar{font-size:14px;padding:10px 0;color:#b8ecdc}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d9e4e5;padding:8px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}#sheet{position:relative;background:white;overflow:hidden;margin-top:12px}canvas{display:block;width:100%}#sheet span{position:absolute;color:#003585;white-space:pre;line-height:1;cursor:move;background:#e3f5ff66;touch-action:none;font-family:Helvetica,Arial}#sheet span:hover{outline:1px dashed teal}#tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#tools select{width:auto}#tools input{width:70px}#pdfmsg{white-space:pre-wrap}#audit{overflow-wrap:anywhere}button:disabled{opacity:.5}section[hidden],[hidden]{display:none!important} @media(max-width:760px){.grid,.fields{grid-template-columns:1fr}article,details{padding:14px}main{padding:16px 3vw}}@media print{header,nav,.noPrint,#tools,#sheet,#pdfmsg,button,section{display:none!important}#forms,#audit{display:block!important}article{border:0}tr{break-inside:avoid}}
+
+#quick-check{border-top:4px solid #08786a}#quick-check h1{margin-top:6px}
+#quick-form .fields{margin:14px 0}
+#quick-result{white-space:pre-wrap;margin-top:16px;overflow-wrap:anywhere;font-size:15px}
+.quick-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#quick-downloads{margin-top:12px}
+label,.notice,.nums div{font-size:14px}select,input,textarea{font-size:16px}
+#quick-result{background:white;padding:0;white-space:normal}#quick-result .nums{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#quick-result h2{margin-top:20px}#quick-result details{margin-top:16px}#quick-result pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#quick-check small{display:block;margin:8px 0}#helper{background:#f3f8f7;margin:0;padding:14px}
+#quick-check .secondary{background:#e2efed;color:#104c51}
+#quick-result th{background:#103749;color:white}#quick-result td:last-child{background:#eef7f6}
+#quick-result p{margin:10px 0}#quick-check a{font-weight:600}
+@media print{body.printNote>*{display:none!important}body.printNote #printout{display:block!important;white-space:pre-wrap;color:black;font-size:11pt}}
+#reviewList details{overflow-wrap:anywhere}#reviewList label{margin:12px 0}#reviewList textarea{min-height:94px}#review article{border-top:4px solid #08786a}#nav button:nth-child(5):not(.on){background:#08786a;color:white}#reviewList input{max-width:270px}#replayed{margin-bottom:18px}#qrBox svg{width:210px;max-width:100%;height:auto}</style>
+<header><div><b>Animal<span>Power</span></b><div><button onclick="download(new Blob([offline],{type:&#39;text/html&#39;}),&#39;AnimalPower.html&#39;)">Download calculator</button><button onclick="save()">Save full plan</button><button onclick="$('restore').click()">Open full plan</button><input type=file id=restore hidden accept=".json"></div></div></header>
+<main><div hidden class=notice id=replayed></div><nav id=nav></nav>
+<section id="evaluation" hidden>
+<h1>Multicentre evaluation</h1>
+<p>Compare the frozen screening results with an independent reference. No study data have been submitted to this site. All comparisons run in this browser.</p>
+<article>
+<h2>Before reviewing a form</h2>
+<div class="grid"><div><b>For independent reviewers</b><p>Work from the de-identified source files. Record your own assessment before opening the software output. Two reviewers work separately. Resolve disagreements with an adjudicator before comparing with AnimalPower.</p><a download href="reviewer.zip">Download blinded reviewer pack</a></div>
+<div><b>For the coordinator</b><p>Use unique codes such as C01-P001.pdf for local files. Run Review Form B, then export the coded CSV. Keep exports away from reviewers until the human reference is locked.</p><button onclick="tab(4)">Review Form B</button> <a download href="validation.zip">Validation kit</a><p><a download href="coordinator.zip">Coordinator pack with answers</a> · Open only after independent answers are locked.</p></div></div>
+</article>
+<article>
+<h2>Compare locked records</h2>
+<p>Use one combined reference CSV and one or more software CSVs. A code may appear once per side. Missing predictions count as unresolved. Only coded fields are accepted.</p>
+<div class="fields"><label>Adjudicated reference CSV<input type=file id="referenceFile" accept=".csv"></label><label>AnimalPower CSV files<input type=file id="predFiles" accept=".csv" multiple></label></div>
+<div class="quick-actions"><button id="scoreFiles">Compare records</button><button id="sampleScore">Try fictional data</button><button id="clearScore">Clear</button></div>
+<div role="status" id="scored" style="overflow:auto;margin-top:14px"></div><button hidden id="saveScore">Download comparison CSV</button>
+</article>
+<details><summary>Data dictionary and interpretation</summary>
+<p>Header <code>case_id,total,conflict</code>. Use C01-P001 through C99-P999. Total is the proposed number across the entire submission. Use NA if no single count can be established. Conflict is 1 for inconsistent allocation statements, 0 for no detected conflict or NA if indeterminate. Never include personal identifiers or protocol text.</p>
+<p>Exact agreement uses all numeric reference totals, including failed extractions. The Wilson 95% interval assumes independent protocols and is descriptive. Inspect centre results separately. For conflict detection, a missing flag is a failed detection for a positive reference and a failed exclusion for a negative reference. Indeterminate reference labels are reported separately. A zero denominator is unavailable.</p></details></section>
+<section id=review hidden>
+<h1>Review Form B proposals</h1>
+<p>Select one or more searchable PDFs. Check the quoted evidence and confirm each animal total before using the draft. A total alone cannot establish statistical power.</p>
+<article><div class="fields"><label>Form B files · up to 24 PDFs<input type=file accept=".pdf" multiple id=batchFiles></label>
+<div><b>Local processing</b><br>Selected PDFs stay in this browser. Clear the batch before leaving a shared computer. Downloaded reports contain confidential details.</div></div>
+<p id=batchCount role=status></p><div class="quick-actions"><button id=batchDownload disabled>Download Word and Excel ZIP</button><button id=codedExport disabled>Export coded CSV</button><button id=batchClear>Clear batch</button></div></article>
+<button id=reviewDemo class="secondary">Try a fictional PDF</button><p id=demoStatus role=status></p><div id=reviewList></div>
+<details><summary>How screening works</summary><p>Rules look for animal requirement headings, counts, group size, stated power, alpha, standardised difference, dependence, time points and conflicting allocations. The first matching passage may be incomplete or refer to a different cohort. Check each against the PDF. Page numbers refer to the PDF sequence. Scans need local OCR. A blank result means the rule could not extract the evidence.</p><p>Only stated alpha and power can carry over to a new comparison. Confirm the endpoint, unit, number completing each group and the evidence before calculating. The committee determines the final decision.</p></details>
+<details><summary>Find evidence in a research paper</summary><label>Search one article locally<input type=file id=paper accept=".pdf"></label><p>First 35 passages containing SD, SEM, effect size or related terms. Verify group, unit and time point in the original before using the effect size helper.</p><pre id=extract style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+</section><section id=calc><article id="quick-check">
+<h1>Check your proposed animal numbers</h1>
+<p>Check power for a proposed Form B or plan a new study. Quick checks stay separate from the full plan until you transfer them. <a href="#design-calculator">Go to full plan</a></p>
+<form id="quick-form" novalidate>
+<div class="fields">
+<label>What do you need?<select id="quick-goal"><option value="check">Check my proposed numbers</option><option value="plan">Find the minimum sample size</option><option value="detect">Find the smallest detectable effect</option></select></label><label>What is the main question?<select id="quick-design">
+<option value="">Choose a study design</option>
+<option value="two">Compare two independent group means</option>
+<option value="paired">Compare before and after in the same units</option>
+<option value="anova">Compare three or more equally sized groups overall</option>
+<option value="binary">Compare response rates</option>
+<option value="complex">Analyse repeated visits, clusters, multiple factors, survival or omics</option>
+<option value="precision">Estimate a time course, check feasibility or produce a reagent</option>
+</select></label>
+</div>
+<div class="fields" id="quick-fields" hidden>
+<label class="full">Primary outcome and time point<input id="quick-endpoint" placeholder="e.g. Change in body weight (g) at day 28"></label>
+<label>What was assigned independently?<select id="quick-unit"><option value="">Choose a unit</option><option>Animal</option><option>Cage</option><option>Litter</option></select></label>
+<label id="quick-first"><span id="quick-count-label">Analysable units in group 1</span><input id="quick-n1" type="number" min="2" max="10000" step="1"></label>
+<label id="quick-n2-wrap">Analysable units in group 2<input id="quick-n2" type="number" min="2" max="10000" step="1"></label>
+<label id="quick-means-wrap" class="full" hidden>Expected group means, separated by commas<input id="quick-means" placeholder="e.g. 10, 12, 15"></label>
+<details class="full" id="helper"><summary>Find my effect size from means, SD or SEM</summary>
+<p>Use comparable independent groups. For the paired design enter the mean and variability of individual changes. Separate baseline and final SDs cannot establish the SD of changes.</p>
+<div class="fields"><label>Reported spread<select id="quick-spread"><option>SD</option><option>SEM</option></select></label>
+<label>Original units<input id="quick-scale" placeholder="e.g. seconds"></label>
+<label id="qm1"><span id="qm1text">Mean 1</span><input type="number" step="any" id="quick-m1"></label><label id="qs1"><span id="qs1text">Spread 1</span><input type="number" step="any" id="quick-s1"></label><label id="qc1"><span id="qc1text">Independent n 1</span><input type="number" step="any" id="quick-c1"></label><label id="qm2"><span id="qm2text">Mean 2</span><input type="number" step="any" id="quick-m2"></label><label id="qs2"><span id="qs2text">Spread 2</span><input type="number" step="any" id="quick-s2"></label><label id="qc2"><span id="qc2text">Independent n 2</span><input type="number" step="any" id="quick-c2"></label></div><button type="button" id="quick-convert">Estimate effect</button><p id="quick-estimate" role="status"></p><button type="button" hidden id="quick-apply">Use these values</button></details>
+<label id="quick-effect-wrap">How will you enter the effect?<select id="quick-effect-mode"><option value="raw">Meaningful difference and SD</option><option value="standard">Reported Cohen’s d</option></select></label>
+<label id="quick-diff-wrap"><span id="quick-diff-label">Meaningful difference</span><input id="quick-diff" type="number" min="0" step="any"></label>
+<label id="quick-sd-wrap"><span id="quick-sd-label">Common within-group SD</span><input id="quick-sd" type="number" min="0" step="any"></label>
+<label>Target power (%)<input id="quick-target" type="number" min="50" max="99.9" step="any" value="80"></label>
+<label>Family significance level (alpha)<input id="quick-alpha" type="number" min=".001" max=".2" step="any" value=".05"></label>
+<label>Number of primary tests in the family<input id="quick-tests" type="number" min="1" max="100" step="1" value="1"></label>
+<label>Sensitivity range (± %, 1–50)<input type="number" id="quick-span" value="20"></label>
+<label class="full">Source of effect and variability<input id="quick-source" placeholder="e.g. pilot study, table number, DOI"></label>
+</div>
+<p id="quick-guide" class="notice">Use the count per group or per independent pair. Tissue samples, assay wells and repeated observations belong to their original unit.</p>
+<div class="quick-actions"><button id="quick-run" type="submit" disabled>Calculate</button><button id="quick-example" type="button">Try a fictional example</button><a href="#design-calculator">Other designs</a><button type="button" id="quick-clear" class="secondary">Clear quick check</button></div>
+</form>
+<div id="quick-result" class="notice" role="status" hidden></div>
+<div class="quick-actions" id="quick-downloads" hidden><button type="button" id="quick-save">Text note</button><button id="quick-word">IAEC Word report</button><button id="quick-print">Print / PDF</button><button id="quick-zip">Verification ZIP</button><button id="quick-transfer" class="secondary">Transfer to full plan</button></div>
+</article>
+<details id="advanced"><summary>Plan a cage, litter or repeated-measure study</summary>
+<p>Compare two independent arms using one summary per unit and a two-sided pooled t-test. This estimates complete units before losses. Check the correlation and individual SD against pilot or published data.</p>
+<form id="advForm"><div class="fields">
+<label class="full">Primary comparison<select id="advDesign"><option value="cluster">Mean outcome per independently allocated cage or litter</option><option value="slope">Mean linear trend per animal over time</option></select></label>
+<label><span id="sizeTitle">Animals per cage or litter</span><input type=number min=2 max=100 required id="advM"></label>
+<label>Individual outcome SD<input type=number min=0 step=any required id="advSD"></label>
+<label><span id="effectTitle">Meaningful difference between arm means</span><input type=number min=0 step=any required id="advDiff"></label>
+<label><span id="corrTitle">Intracluster correlation</span><input type=number min=0 max=.999 step=any required id="advR"></label>
+<label>Per-comparison alpha<input type=number min=.001 max=.2 value=.05 step=any required id="advAlpha"></label>
+<label>Target power (%)<input type=number min=50 max=99.9 value=80 step=any required id="advTarget"></label>
+<label>Proposed complete units per arm (optional)<input type=number min=2 max=10000 id="advN"></label>
+</div><p id="advHelp">Use equally sized, independent clusters and a common intracluster correlation. Analyse one mean per cluster. Unequal sizes require additional planning.</p>
+<button>Calculate independent units</button></form><p class=notice hidden id="advResult" role=status></p>
+<p>These estimates are for one prespecified comparison. Complex missingness, mixed models, multiple random effects, unequal intervals or non-linear trends require separate analysis. This panel does not change the full plan.</p></details>
+<details><summary>Time-to-event and random-slope planning</summary>
+<form id="extraForm" novalidate><label>Model<select id="specialType"><option value="survival">Time to a prespecified event</option><option value="trend">Longitudinal outcome with random slopes</option></select></label>
+<div id="hrFields"><p>Two equally allocated arms, proportional hazards and independent censoring. Use an ethically justified endpoint and the expected fraction with an observed event across both arms by analysis. This is a large-sample approximation. Small event counts or nonproportional hazards need specialist review.</p>
+<div class="fields"><label>Hazard ratio<input type=number id=hr step=any></label><label>Observed event fraction (0–1)<input type=number id=fraction step=any></label></div>
+<p>Events = 4 × [(z₁₋α/₂ + z₁₋β) / ln(HR)]², rounded up. <a href="https://pubmed.ncbi.nlm.nih.gov/6354290/">Schoenfeld (1983)</a></p></div>
+<div id="trendFields" hidden><p>Two independent arms. Each animal has a random intercept and slope, equal visit spacing, complete observations and independent residuals of common variance. The planned test compares individual fitted slopes. This does not fit a mixed model to observed data.</p>
+<div class="fields"><label>Difference in mean slopes per interval<input id=trendDiff type=number step=any></label><label>Visits per animal<input id=visitCount type=number></label><label>Between-animal random slope SD<input id=slopeSD type=number step=any></label><label>Residual outcome SD<input id=residualSD type=number step=any></label></div>
+<p>Slope variance = random slope variance + 12 × residual variance / [m(m² − 1)] for m visits coded 0 to m − 1.</p></div>
+<div class="fields"><label>Two-sided alpha<input type=number id=specialAlpha value=.05 step=any></label><label>Target power (%)<input type=number id=specialTarget value=80 step=any></label></div><button>Estimate requirement</button><p id=extraOutput role=status class=notice></p></form>
+<p>Planning aid only. Review the model and assumptions separately before entering numbers in a protocol. These results do not populate Form B.</p></details>
+<div id="design-calculator"><h2>Full plan · Protocol and forms</h2><p>Only this plan supplies the protocol, saved project and CCSEA documents. Check all example values before use.</p><div id=bar style="color:#07544b;font-weight:bold"></div></div><details id="choose-design"><summary>Help me choose a study design</summary><div class=fields><label>Primary question<select id=outcome><option>Mean difference</option><option>Binary event</option><option>Linear correlation</option><option>Overall regression</option><option>2 × 2 interaction</option><option>Time to event or counts</option></select></label><label>Structure<select id=structure><option>Two independent arms</option><option>Two observations per unit</option><option>One cohort</option><option>Three or more independent arms</option><option>Four independent factorial cells</option><option>Nested or longitudinal model</option></select></label></div><p id=suggestion></p><button id=useDesign>Apply suggested design</button></details>
+<button onclick="example()">Load fictional protocol</button> <small>Replaces current inputs. Save your work first.</small><h1>How many animals does the study need?</h1><p>Plan independent units first. Use the results across your IAEC documents.</p>
+<div class=grid><article><h2>Study assumptions</h2><div class=fields id=inputs></div><p class=warn id=demo>Review all full-plan inputs, including any example values, before exporting.</p><button onclick="tab(1)">Continue to protocol</button></article><article><h2>Planned enrolment</h2><div id=result></div><h2>Specimen workload</h2><div class=fields id=bios></div><p id=work></p><small>Maximum workload assumes each animal contributes at each occasion. Technical replicates do not increase independent n. Separate terminal cohorts require separate plans.</small></article></div></section>
+<section id=protocol hidden><h1>Protocol record</h1><p>Enter details once. Counts and justification are linked to the calculator. Use N/A with an explanation where appropriate.</p><div id=record></div><button onclick="tab(2)">Prepare forms →</button></section>
+<section id=forms hidden><div class=noPrint><h1>Official PDF workspace</h1><article>
+<label>Document<select id=which><option>Form B</option><option>Protocol checklist</option><option>Meeting minutes</option><option>Rodent study declaration</option><option>Member biodata</option><option>Statistical annexure</option></select></label>
+<p id=guidance></p><div id=loadbox><a id=original target=_blank rel=noopener>Get original CCSEA PDF ↗</a><p>Choose the original blank PDF below if automatic loading is blocked by the government server. Only use official blank templates. Review blue labels, drag to reposition, and click a blank area to add a selected field. Long responses appear in the appended schedule.</p><input id=upload type=file accept="application/pdf"></div><p><label><input type=checkbox style="width:auto;justify-self:start" id=confirm> I have reviewed the study inputs, proposed animal count and field positions. The output is for review and signature.</label></p><button id=export>Generate populated PDF</button> <button onclick="report('docx')">Word</button> <button onclick="report('xlsx')">Excel</button> <button onclick="report('zip')">ZIP package</button> <button onclick="window.print()">Print data schedule</button>
+<div id=pdfmsg class=warn role=status></div></article></div>
+<div id=tools><button id=prev>‹</button><b id=page></b><button id=next>›</button><select id=pick></select><input id=font type=number min=5 max=18 value=9 aria-label="Font size"><button id=remove>Remove selected</button><button id=reset>Reset positions</button></div><div id=sheet></div>
+<article id=audit></article></section>
+<section id=learn hidden><h1>Methods & verification</h1><article><h2>External review status</h2><p>Version 1.3-rc.1 is open for independent replication. External sign-off and prospective multicentre results are pending. The examples are synthetic. Use the <button onclick="tab(5)">Evaluation workspace</button> to compare coded predictions with a locked reference.</p><p>New planning aids were checked in 144 matched calculations against R. These comparisons cover the equal-allocation event formula and a two-stage analysis of complete random slopes. They do not validate the assumptions for an individual experiment. <a href="models.csv" download>Inspect model checks</a></p><h2>Numerical validation</h2><p>R 4.5.0 independently recomputed all 11,520 cases using noncentral t or F distributions. Maximum absolute power difference was below 0.000000001. In 18 normal-data simulations with 50,000 experiments each, results agreed within five Monte Carlo standard errors plus one trial. These simulations assume independent normal observations and common variance.</p>
+<p><a download href="replication.csv">R comparison table</a> · <a download href="replicate.R">R code</a> · <a download href="simulation.csv">Simulation results</a></p>
+<p>Two published two-sided examples from the <a href="https://www.psychologie.hhu.de/fileadmin/redaktion/Fakultaeten/Mathematisch-Naturwissenschaftliche_Fakultaet/Psychologie/AAP/gpower/GPowerManual.pdf">G*Power manual</a> agree to six decimal places. Paired n = 50, dz = 0.421637, α = 0.05 gives 0.832114. One sample n = 1,492, d = 0.1, α = 0.01 gives 0.900169. This is a comparison with published examples. Desktop execution and independent expert review remain pending.</p><h2>Full plan coverage</h2><p>The cluster-mean and individual-slope planners passed 96 further comparisons with R using explicit covariance matrices. The kit contains summary.cjs, summary.R and summary.csv. These checks cover complete, equally sized designs only.</p><p>All eight full-plan methods passed a separate grid of 2,400 comparisons against R 4.5.0 at absolute tolerance 0.00001. The maximum difference was below 0.000000001. For proportions and correlations the comparison replicates the same large-sample approximations. Sparse data and complex designs require further review.</p><p><a href="full-validation.csv" download>Full results</a> · <a href="extended.cjs" download>Node script</a> · <a href="extended.R" download>R script</a> · <a href="validation.zip" download>Complete validation kit</a></p><h2>Quick check coverage</h2>
+<p>AnimalPower 1.3-rc.1 uses a noncentral F distribution, including the equivalent two-sided t tests. The numerical comparison covered 11,520 cases against SciPy 1.17.0. The largest absolute difference in power was below 0.00000000003. The test tolerance was 0.00001.</p>
+<p>Cases include equal and unequal independent groups, paired changes and balanced three-group ANOVA with means −d, 0 and d at SD 1. The grid includes 2–200 units in the first group, 8 significance levels and 12 effects. This checks numerical agreement on those cases. It cannot establish the suitability of a study design, validate the evidence or substitute for external expert review.</p>
+<p><a href="verification.csv" download>Comparison data (CSV)</a> · <a href="verify.py" download>Reproduce the benchmark</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ncf.html">SciPy</a> · <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Fdist.html">R distributions</a></p>
+<p>Save verify.py beside the downloaded app renamed index.html. Run python verify.py with SciPy and Node.js installed. For a single calculation use the R and Python files in its verification ZIP. Check the inputs, method and output before circulation. No external accreditation is implied.</p></article>
+<article><h2>Choose the unit and analysis</h2><p>Identify what can be assigned independently. For diet given to a whole cage, use the cage and SD between cage means. For maternal allocation, consider the dam or litter. A count of litter members alone may exclude dams, so reconcile all animals separately. Allow for shared housing. Equal-sized clusters analysed as independent summaries only are supported.</p>
+<p>Two groups assumes equal numbers and common variance. Paired compares two observations on each independent unit using the SD of changes. One sample uses a fixed reference. Balanced one-way ANOVA tests the global null, not individual contrasts. Interaction uses four equal cells and a single difference of differences with variance 4 SD²/n. Proportions uses an arcsine square-root transformation and normal approximation for independent arms. Check sparse outcomes with exact methods. Correlation uses atanh(r) times √(n−3) under bivariate normality without bias correction. Regression uses the fixed-model global F approximation with numerator df p, denominator n−p−1 and noncentrality nR²/(1−R²). Use specialised methods for mixed models, survival, unequal allocation and omics.</p></article>
+<article><h2>How to interpret power</h2><p>Power is the probability of detecting a prespecified alternative under the model. Justify a biologically relevant difference and use a comparable SD, not SEM. Repeat with less favourable assumptions. Avoid post hoc power based on the observed difference. Specify primary outcomes and control multiplicity.</p>
+<p>Two-sided t-tests use squared t as noncentral F with df (1, 2n−2) and noncentrality n d²/2 for two groups, or (1, n−1) and n d² for paired and one sample. ANOVA uses df (k−1, k(n−1)) and kn f² where f is the population SD of the expected means divided by within-group SD. Independent normal errors are assumed. Power uses the Poisson mixture of beta probabilities. Family alpha is divided by the test count. The smallest qualifying integer n is found up to 10,000 per arm. Enrolment rounds n/(1−loss) up per arm. This does not guarantee retention.</p>
+<p>Benchmark at alpha 0.05 and 80% power with zero attrition: d=0.5 gives 64 per independent group or 34 pairs. Verify critical calculations independently in <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html">R</a> before use.</p></article>
+<article><h2>Before submission</h2><p>Consider replacement alternatives, reduce unnecessary duplication and refine welfare monitoring with the veterinarian. Document randomisation, masking, exclusions, humane endpoints, evidence and all approvals. Confirm current formats, routes, signatures and supporting records with your institution. This independent tool does not grant approval or submit proposals.</p>
+<p><a href="https://ccsea.gov.in/Content/53_1_FORMS.aspx">CCSEA forms</a> · <a href="https://ccsea.gov.in/Content/113_1_SubmissionofResearchProtocols.aspx">Submission instructions</a> · <a href="https://eda.nc3rs.org.uk/experimental-design-unit">NC3Rs</a> · <a href="https://norecopa.no/education-training/">Norecopa</a> · <a href="https://arriveguidelines.org/">ARRIVE</a> · <a href="https://www.taconic.com/resources/animal-research-sample-size-calculation">Taconic</a></p>
+<p><a href="https://doi.org/10.1038/nmeth.2738">Power and sample size</a> · <a href="https://doi.org/10.1038/nrn3475">Button et al.</a> · <a href="https://doi.org/10.1016/j.bbi.2023.06.012">Ankeny et al.</a></p></article></section>
+<small>AnimalPower · v1.3-rc.1 · Research preview · No submission service. Save before closing. Project files are unencrypted. PDF tools use local site assets. The downloaded HTML alone supports calculations. Use an institutionally reviewed local copy before entering confidential records.</small></main>
+<script>
+const offline="<!doctype html>"+document.documentElement.outerHTML;
+function lg(x){let a=0;while(x<12){a-=Math.log(x);x++}return a+(x-.5)*Math.log(x)-x+.9189385332046727+(1/12-(1/360-1/(1260*x*x))/(x*x))/x}
+function B(x,a,b){
+if(x>(a+1)/(a+b+2))return 1-B(1-x,b,a)
+let c=1,d=1/(1-(a+b)*x/(a+1)),h=d
+for(let i=1;i<=300;i++){let m=a+2*i
+for(let q of [i*(b-i)*x/((m-1)*m),-(a+i)*(a+b+i)*x/(m*(m+1))]){d=1/(1+q*d);c=1+q/c;h*=d*c}
+if(Math.abs(d*c-1)<1e-12)return h*Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log1p(-x))/a}
+throw Error("Numerical limit")}
+function power(n,k,f,alpha,df1=k===1?1:k-1,df2=k*(n-1)){
+let a=df1/2,b=df2/2,u=k*n*f*f/2,l=0,r=1
+for(let i=0;i<52;i++){let x=(l+r)/2;if(B(x,a,b)<1-alpha)l=x;else r=x}
+if(u>5000)throw Error("Effect outside numerical range")
+let s=0
+for(let j=Math.max(0,Math.floor(u-10*Math.sqrt(u+1)));j<=u+10*Math.sqrt(u+1)+15;j++)s+=Math.exp(-u+j*Math.log(u)-lg(j+1))*(1-B(r,a+j,b))
+if(!Number.isFinite(s))throw Error("Numerical error")
+return Math.min(1,s)}
+function cdf(z){
+if(Math.abs(z)>9)return z<0?0:1
+let t=z,sum=z;for(let i=3;i<400;i+=2){t*=z*z/i;sum+=t;if(Math.abs(t)<1e-16*Math.abs(sum))break}return Math.min(1,Math.max(0,.5+sum*Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)))}
+function zpower(mu,a){let l=0,r=7;for(let i=0;i<38;i++){let m=(l+r)/2;if(cdf(m)<1-a/2)l=m;else r=m}return cdf(mu-r)+cdf(-mu-r)}
+function plan(x){
+function num(key,min,max,int=false){let v=+x[key];if(!String(x[key]??'').trim()||!Number.isFinite(v)||v<min||v>max||int&&!Number.isInteger(v))throw Error("Check "+key+" ("+min+" to "+max+")");return v}
+let k=x.design==='Two groups'?2:1,sd,f,desc,min=2,model,custom
+if(!['Two groups','Paired','One sample','ANOVA','Interaction','Proportions','Correlation','Regression'].includes(x.design))throw Error('Choose a supported design')
+if(x.design==='Proportions'){
+let p=num('control',.001,.999),q=num('treated',.001,.999);k=2
+f=Math.abs(2*Math.asin(Math.sqrt(p))-2*Math.asin(Math.sqrt(q)))
+desc='probabilities '+p+' and '+q+', absolute h '+f.toFixed(4);model='two-sided arcsine normal approximation';custom=(n,a)=>zpower(f*Math.sqrt(n/2),a)
+}else if(x.design==='Correlation'){
+let rho=num('rho',-.999,.999);min=4;f=Math.abs(Math.atanh(rho));model='two-sided Fisher z approximation vs zero';desc='correlation '+rho;custom=(n,a)=>zpower(f*Math.sqrt(n-3),a)
+}else if(x.design==='Regression'){
+let j=num('predictors',1,30,true),r=num('rsquared',.001,.99);min=j+2;f=Math.sqrt(r/(1-r));model='global fixed-model regression F-test';desc=j+' predictors, R squared '+r;custom=(n,a)=>power(n,1,f,a,j,n-j-1)
+}else{
+sd=num('SD',1e-8,1e8)
+if(x.design==='Interaction'){
+k=4;f=num('difference',1e-8,1e8)/(4*sd);model='balanced 2 by 2 interaction F-test';desc='absolute difference of differences '+x.difference;custom=(n,a)=>power(n,4,f,a,1,4*(n-1))
+}else 
+if(x.design==='ANOVA'){
+let m=x.means.split(',');if(m.length<3||m.length>20||m.some(v=>!v.trim()||!isFinite(+v)))throw Error("Enter 3 to 20 expected means")
+k=m.length;let avg=m.reduce((a,b)=>a+Number(b),0)/k
+f=Math.sqrt(m.reduce((s,z)=>s+(z-avg)**2,0)/k)/sd;desc="means "+m.join(', ')+", f = "+f.toFixed(3)
+}else{let d=num('difference',1e-8,1e8)/sd;f=k===2?d/2:d;desc="difference "+x.difference+", d = "+d.toFixed(3)}
+}
+if(!(f>0&&f<=10))throw Error("Check the effect size")
+let a=num('alpha',.001,.2)/num('tests',1,100,true),P=n=>n<min?NaN:custom?custom(n,a):power(n,k,f,a),n,goal
+if(x.mode==='Find sample size'){goal=num('target',50,99.9)/100;let lo=min-1,hi=min
+while(P(hi)<goal){if(hi===10000)throw Error("Over 10,000 units per arm");hi=Math.min(10000,hi*2)}
+while(hi-lo>1){let mid=Math.floor((hi+lo)/2);if(P(mid)>=goal)hi=mid;else lo=mid}n=hi}else n=num('available',min,10000,true)
+let loss=num('loss',0,80),m=x.unit==='Animal'?1:num('members',1,1000,true),en=Math.ceil(n*100/(100-loss)-1e-10),per=m*en,total=per*k,p=P(n),vis=num('visits',1,1000,true),spec=total*vis*num('types',0,100,true),wells=spec*num('replicates',1,100,true)
+let summary=x.design+(model?' ('+model+')':k===1?' (two-sided t-test)':k===2?' (two-sided pooled t-test)':' (balanced global F-test)')+' for '+(x.endpoint||'[endpoint pending]')+', '+desc+(sd?', '+(x.design==='Paired'?'SD of changes ':'SD ')+sd:'')+'. Per-test alpha '+Number(a.toPrecision(5))+(goal?', target '+x.target+'%':', fixed design')+'. With '+n+' analysable units per arm, prospective power is '+(p*100).toFixed(2)+'%. Allowing '+loss+'% unit loss gives '+en+' units per arm ('+x.unit+', '+m+' animal(s) per unit), '+k+' arm(s), '+total+' animals proposed. Evidence: '+(x.evidence||'[pending]')+'.'
+return {k,n,en,per,total,p,spec,wells,summary,P,goal,min}}
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const defaults={control:.3,treated:.55,rho:.4,predictors:3,rsquared:.15}
+let x={...defaults,"design":"Two groups","SD":5,"difference":5,"alpha":0.05,"tests":1,"mode":"Find sample size","target":80,"loss":10,"unit":"Animal","visits":2,"types":1,"replicates":2,"means":"10,15,20","members":1,"available":10},R,rows=[],doc=0,version=0
+const fields={
+'Institution and research':['inst|Establishment','address|Address','reg|Registration number','registered|Registration date','valid|Valid until','breeder|Breeder, address and registration','house|Housing location','site|Study site and registration','duration|Duration','category|Research type','title|Project title','id|Protocol number','fund|Funding address and proof','start|Start date','end|End date','plan|Study plan and annexure*','place|Place'],
+'Investigator and staff':['pi|Investigator','role|Designation','dept|Department','tel|Telephone','email|Email','exp|Qualifications and animal experience*','team|Authorised personnel, contacts, roles and experience*','co|Co-PI details and experience*','head|Institution head'],
+'Animal requirements':['species|Species','strain|Strain','age|Age and weight','sex|Sex allocation','days|Housing days','years|Year labels and counts, e.g. 2027=20,2028=18','groups|Arm names in order, comma separated','why|8a · Need for animals*','alt|8b · In vitro alternatives*','choice|8c · Species rationale*','local|8e · Prior local studies*','repeat|8f · Need to repeat*','refs|8g · Other studies and references*'],
+'Procedures and welfare':['stress|9a · Procedures and distress','inject|9b · Injection record','blood|9c · Blood collection','radiation|9d · Radiation','drug|9e · Compound information','pain|10 · Pain relief restrictions and rationale','surgery|11 · Survival surgery status and procedures','staff|11b · Surgical personnel','care|11c · Recovery care','repeatS|11d · Repeated surgery rationale','reuse|12a · Reuse','rehab|12b · Rehabilitation','euth|12c · Euthanasia if applicable','waste|12d · Disposal','transport|13 · Transport','haz|14 · Hazard categories and approval references'].map(a=>a+'*'),
+'Checklist and IAEC record':['ref|Institute reference','status|Status and accreditation','worktype|Research classification','nom|Main and link nominees, addresses and appointment changes*','committee|Approved composition and affiliations*','attached|Signed minutes attached?','rec|Recorded IAEC recommendation','ibsc|IBSC review','rcgm|RCGM review','inspect|Facility inspection and approval','trade|Import or export','signed|PI declaration attached?','sanction|Recorded sanction, species and period','meeting|Meeting number','date|Meeting date and time','venue|Venue','agenda|Agenda and minutes*','capacity|Housing capacity','recommended|Actual number recommended','decision|Decision and remarks','attendance|Attendees, one name and role per line*'],
+'Rodent data, if applicable':['prior|Prior rodent study?','period|Period','doses|Historical doses','death|Deaths?','dead|Number of deaths','reason|Timing and reasons*','need|Was a rat study required? Explain absence*','exempt|Justify if unnecessary*','extra|Additional information*'],
+'Member biodata':['member|Member name','gender|Gender','dob|Birth date','ageNow|Current age','addr|Correspondence and institution','office|Office phone','mobile|Mobile','home|Residence phone','mail|Member email','academic|Degrees, subjects, years and institutions*','jobs|Experience, duration, roles and institutions*','research|Animal handling, duration and specialisation*']}
+let sets=Object.values(fields).map(s=>s.map(z=>z.split('|')[0])),labels={count:'Proposed animals',summary:'Form B 8(d) - justification',allocation:'Form B 7(d) - allocation',samples:'Specimen workload'}
+function field(k,l,opts){labels[k]=l.replace('*','');return '<label id="L'+k+'" class="'+(l.endsWith('*')?'full':'')+'">'+labels[k]+(opts?'<select id="'+k+'">'+opts.map(o=>'<option>'+o+'</option>').join('')+'</select>':l.endsWith('*')?'<textarea id="'+k+'"></textarea>':'<input id="'+k+'">')+'</label>'}
+$('inputs').innerHTML=[['mode','Solve for',['Find sample size','Find power']],['design','Comparison',['Two groups','Paired','One sample','ANOVA','Interaction','Proportions','Correlation','Regression']],['unit','Independent unit',['Animal','Cage','Litter']],['members','Animals per unit'],['endpoint','Primary outcome*'],['difference','Relevant difference'],['means','Expected means'],['SD','Within-group SD'],['control','Control probability'],['treated','Treatment probability'],['rho','Expected Pearson r'],['predictors','Predictors (exclude intercept)'],['rsquared','Expected R squared'],['alpha','Family alpha'],['tests','Primary tests'],['target','Target power (%)'],['available','Analysable n per arm'],['loss','Unit loss (%)'],['evidence','Source for effect, SD and loss*']].map(z=>field(...z)).join('')
+$('bios').innerHTML=field('visits','Occasions per animal')+field('types','Specimen types')+field('replicates','Technical repeats')
+$('record').innerHTML=Object.entries(fields).map(([name,s],i)=>'<details '+(!i?'open':'')+'><summary>'+name+'</summary><div class=fields>'+s.map(z=>field(...z.split('|'))).join('')+'</div></details>').join('')
+const ids=Object.keys(labels).filter(k=>$(k)&&$(k).matches('input,select,textarea'))
+function example(){if(!window.confirm('Replace the current record with a fictional teaching case?'))return
+x={...defaults,...{"mode":"Find sample size","design":"Two groups","unit":"Animal","members":1,"endpoint":"Time spent exploring enrichment (seconds)","difference":5,"means":"10,15,20","SD":5,"alpha":0.05,"tests":1,"target":80,"available":12,"loss":10,"evidence":"Synthetic planning assumptions only. SD and loss have no empirical basis","visits":1,"types":0,"replicates":1,"inst":"FICTIONAL Example Animal Centre","address":"1 Example Campus, Test City, India","reg":"DEMO-INVALID-001","registered":"01 Jan 2026","valid":"31 Dec 2028","breeder":"Demo in-house colony, Example Campus, DEMO-INVALID-001","house":"Demo unit A","site":"Demo room A, DEMO-INVALID-001","duration":"14 days","category":"Basic research","title":"DEMO ONLY - Enrichment preference in mice","id":"DEMO-AP-01","fund":"Fictional internal grant, Example Campus, DEMO-F","start":"01 Mar 2027","end":"14 Mar 2027","plan":"One independent, non-invasive observation per mouse in a separate test session. Randomise to one of two enrichment options within housing blocks. Mask video scoring and evaluate cage dependence before adopting this example. No biospecimens collected.","place":"Test City","pi":"Dr Example A","role":"Demo investigator","dept":"Behaviour","tel":"0000000000","email":"demo@example.invalid","exp":"Fictional MVSc, 5 years of observation","team":"Demo A, PI, Behaviour, demo@example.invalid, 5 years","co":"None, sole investigator","head":"Dr Demo Head","species":"Mouse","strain":"C57BL/6J","age":"12 weeks, 21-26 g","sex":"Female, 19 per arm","days":14,"years":"2027=38","groups":"Enrichment A, Enrichment B","why":"Whole-animal exploration is the outcome. This example uses no actual animals.","alt":"Synthetic records are used to test this software.","choice":"Illustrative mouse behavioural model","local":"No prior fictional project","repeat":"Not a repeat","refs":"No literature claims in this synthetic record","stress":"Observation only. Stop on signs of distress and request veterinary assessment.","reuse":"No additional study assumed","rehab":"Return to colony under veterinary supervision","transport":"No external transport","haz":"No hazardous agents in this fictional record","ref":"DEMO-001","status":"Simulated teaching institute, no accreditation","worktype":"Academic","nom":"Demo Main and Link, Test Campus, 1 Jan 2026, no changes","committee":"Fictional attendance list below, all Example Campus except external members","attached":"No - simulation","rec":"Deferred for simulation","ibsc":"Not applicable, no biological agents","rcgm":"Not applicable, no genetic manipulation","inspect":"No real inspection","trade":"None","signed":"No - training record","sanction":"None - deferred","meeting":"DEMO-1","date":"15 Feb 2027, 10 AM","venue":"Demo hall","agenda":"1. Review teaching case. 2. Request empirical evidence.","capacity":"60 (fictional)","recommended":"0","decision":"Deferred - teaching case only","attendance":"Demo A1 | Chair\nDemo A2 | Member Secretary\nDemo A3 | Main nominee\nDemo A4 | Outside scientist\nDemo A5 | Social nominee\nDemo A6 | Veterinarian","member":"Demo A6","gender":"Female","dob":"15 Feb 1987","ageNow":"40 on fictional meeting date","addr":"Example Animal Centre, Test City","office":"0000000000","mobile":"0000000000","home":"None","mail":"member@example.invalid","academic":"MVSc | Veterinary medicine | 2013 | Demo University, India","jobs":"10 years | Veterinarian | Demo Centre, India","research":"10 years | Laboratory animal welfare | Demo Centre, India","inject":"N/A - no such intervention in this observation study","blood":"N/A - no such intervention in this observation study","radiation":"N/A - no such intervention in this observation study","drug":"N/A - no such intervention in this observation study","pain":"N/A - no such intervention in this observation study","surgery":"N/A - no such intervention in this observation study","staff":"N/A - no such intervention in this observation study","care":"N/A - no such intervention in this observation study","repeatS":"N/A - no such intervention in this observation study","euth":"N/A - no such intervention in this observation study","waste":"N/A - no such intervention in this observation study","prior":"Not applicable - no large-animal regulatory testing","period":"N/A - no such intervention in this observation study","doses":"N/A - no such intervention in this observation study","death":"N/A - no such intervention in this observation study","dead":"N/A - no such intervention in this observation study","reason":"N/A - no such intervention in this observation study","need":"N/A - no such intervention in this observation study","exempt":"N/A - no such intervention in this observation study","extra":"N/A - no such intervention in this observation study"}};positions={};cache={};view=null;token++;current=0;sync();tab(0)}
+function guide(){
+let i=$('outcome').selectedIndex||0,j=$('structure').selectedIndex||0
+let d=[['Two groups','Paired','One sample','ANOVA'],['Proportions'],[null,null,'Correlation'],[null,null,'Regression'],[null,null,null,null,'Interaction'],[]][i][j]
+let why={'Two groups':'Use the common SD and independent allocation.',Paired:'Use the SD of changes within units.','One sample':'Compare a mean with a fixed reference.',ANOVA:'Power the global difference among means.',Interaction:'Enter the difference of differences, not a main effect.',Proportions:'Enter probabilities between 0 and 1. Check for sparse events.',Correlation:'Test Pearson r against zero.',Regression:'Power the full model against an intercept-only model.'}
+$('suggestion').textContent=d?d+' — '+why[d]:'This combination needs a separate model. Check the analysis plan with a statistician before using calculator results.'
+$('useDesign').disabled=!d;$('useDesign').onclick=()=>{if(d){x.design=d;sync()}}}
+$('outcome').onchange=$('structure').onchange=guide;guide()
+function sync(){for(let k of ids)$(k).value=x[k]??'';update()}
+for(let k of ids)$(k).oninput=()=>{x[k]=$(k).value;update()}
+const tabs=['calc','protocol','forms','learn','review','evaluation']
+$('nav').innerHTML=['Power & samples','Protocol','CCSEA forms','Methods & sources','Review Form B','Multicentre evaluation'].map((t,i)=>'<button onclick="tab('+i+')">'+t+'</button>').join('')
+function tab(i){tabs.forEach((id,j)=>{$(id).hidden=i!==j;$('nav').children[j].className=i===j?'on':''});if(i===2)loadPDF();window.scrollTo(0,0)}
+function update(){
+$('confirm').checked=false;version++
+$('Lmembers').hidden=x.unit==='Animal';$('Lmeans').hidden=x.design!=='ANOVA';$('Ldifference').hidden=x.design==='ANOVA';$('Ltarget').hidden=x.mode==='Find power';$('Lavailable').hidden=!$('Ltarget').hidden
+for(let k of Object.keys(defaults))$('L'+k).hidden=!({Proportions:['control','treated'],Regression:['predictors','rsquared'],Correlation:['rho']}[x.design]||[]).includes(k)
+$('LSD').hidden=['Proportions','Correlation','Regression'].includes(x.design)
+$('Ldifference').hidden=$('LSD').hidden||x.design==='ANOVA'
+$('Ldifference').firstChild.nodeValue=x.design==='Interaction'?'Difference of differences':'Relevant difference'
+$('LSD').firstChild.nodeValue=x.design==='Paired'?'SD of paired differences':x.design==='One sample'?'Observation SD':'Common within-group SD'
+try{R=plan(x);let {k,n,en,per,total,p,spec,wells,summary,P}=R
+$('bar').textContent=k+' arm(s)  •  '+per+' animals per arm  •  '+total+' proposed in total'
+let mx=Math.max(4,Math.min(10000,Math.floor(n*1.6))),points=[]
+for(let i=0;i<=32;i++){let j=Math.round(2+i*(mx-2)/32);if(j<R.min)continue;try{points.push((35+340*(j-2)/(mx-2))+','+(145-130*P(j)))}catch{break}}
+$('result').innerHTML='<div class=nums>'+[[n,'Analysable units / arm'],[per,'Animals / arm'],[total,'Proposed animals'],[(100*p).toFixed(2)+'%','Prospective power']].map(([v,t])=>'<div><strong>'+v+'</strong>'+t+'</div>').join('')+'</div><svg viewBox="0 0 400 180" width="100%"><path d="M35 15V145H375 M35 41H375" stroke="#b3cfcb" fill="none"/><polyline points="'+points.join(' ')+'" stroke="#078777" stroke-width="3" fill="none"/><circle cx="'+(35+340*(n-2)/(mx-2))+'" cy="'+(145-130*p)+'" r="5" fill="#d48722"/><g font-size="11"><text x="4" y="43">80%</text><text x="35" y="162">2</text><text x="120" y="162">Analysable units per arm</text><text x="375" text-anchor="end" y="162">'+mx+'</text></g></svg><p class=notice>'+esc(summary)+'</p>'
+$('work').textContent=spec+' specimens · '+wells+' technical measurements'+(x.design==='Proportions'&&R.n*Math.min(+x.control,+x.treated,1-x.control,1-x.treated)<10?' · Sparse expected cells. Verify with exact methods before use.':'')
+}catch(e){R=null;$('bar').textContent='Calculation pending';$('result').textContent=e.message;$('work').textContent=''}
+schedule();paint()}
+function mapped(x,R,doc){
+let {k,n,per,total,summary,spec,wells}=R
+let names=(x.groups||'').split(','),years=(x.years||'').split(',').map(y=>y.trim().split('='))
+let valid=years.every(y=>y.length===2&&/^\d{4}$/.test(y[0])&&/^\d+$/.test(y[1]))&&years.reduce((s,y)=>s+Number(y[1]),0)===total&&new Set(years.map(y=>y[0])).size===years.length
+let allocation=Array.from({length:k},(_,i)=>(names[i]?.trim()||'Arm '+(i+1))+' = '+per).join('; ')+'; total '+total+'. '+(valid?x.years:'Year allocation pending')
+let data={...x,count:String(total),allocation,summary,samples:spec+' specimens, '+wells+' measurements'}
+let keys=[[...sets.slice(0,4).flat(),'count','allocation','summary','samples','sanction','date','rec'],['title','inst','address','reg','valid','ref','status','worktype','nom','committee','attached','rec','ibsc','rcgm','inspect','pi','role','exp','co','breeder','species','strain','age','sex','count','allocation','trade','signed'],['inst','address','reg','meeting','date','venue','agenda','title','id','species','capacity','count','recommended','decision','attendance'],['pi','head',...sets[5]],['inst',...sets[6]],['title','pi','endpoint','species','count','allocation','summary','samples']][doc]
+return {rows:keys.map(k=>[k,labels[k],String(data[k]||'')]),valid}}
+function schedule(){
+let item=R?mapped(x,R,doc):{rows:[],valid:false};rows=item.rows
+$('audit').innerHTML='<h2>'+esc($('which').selectedOptions[0].text)+' · Review schedule</h2>'+(rows.length?(!item.valid&&[0,1,5].includes(doc)?'<p class=warn>Enter year totals matching the proposal in Animal requirements.</p>':'')+'<table>'+rows.map(([k,l,v])=>'<tr><th>'+esc(l)+'</th><td>'+esc(v||'—')+'</td></tr>').join('')+'</table>':'Correct the calculator inputs.')
+$('pick').innerHTML=rows.filter(r=>r[2]).map(([k,l])=>'<option value="'+k+'">'+esc(l)+'</option>').join('')
+}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function save(){download(new Blob([JSON.stringify({version:1,x,positions})],{type:'application/json'}),'AnimalPower.json')}
+const files=['New Form BFeb_2022.pdf','CHECK LIST.pdf','Proforma for Submission of Minutes of IAEC Meeting.pdf','Rodent study declaration form.pdf','Biodata format for IAEC members 28012022.pdf']
+const urls=files.map(f=>'https://ccsea.gov.in/WriteReadData/userfiles/file/'+encodeURIComponent(f))
+const notes=['Section II 7(d) and 8(d) link to the allocation and statistical schedule. The certificate on page 7 is reserved for authorised entries.','The procurement row uses the proposed animal total. Confirm the other entries against the supporting documents.','Only the proposed count is linked. Enter the actual recommendation separately. Check quorum and original attendance signatures. One proposal per generated schedule.','For applicable large-animal regulatory work. Historical rodent deaths and study records must never be inferred from prospective enrolment.','Independent of the animal calculation. Use original ink consent and date.','This supplement supports Form B and is not an official template.']
+const anchors=[
+[['inst','name and address of establishment'],['reg','registration number and date'],['breeder','name address and registration'],['house','place where the animals'],['site','place where the experiment'],['duration','date and duration'],['category','type of research']],
+[['title','thesis title'],['pi','a name'],['role','b designation'],['dept','dept div'],['tel','telephone'],['email','email'],['exp','experience in lab'],['fund','funding source'],['start','date of initiation'],['end','date of completion'],['plan','describe details of study']],
+[['species','species and strain'],['age','age and weight'],['sex','gender'],['count','number to be used'],['days','number of days each'],['summary','estimated number'],['why','why is animal usage'],['choice','particular species']],
+[],[],[['pi','name of investigator']],[]]
+const check=[['title','title of the protocol'],['inst','name and address of the institute'],['reg','registration no'],['status','status of institute'],['worktype','type of research'],['nom','name address of'],['committee','composition of iaec'],['rec','recommendations of iaec'],['ibsc','recommendation of institutional'],['rcgm','recommendations of review'],['inspect','date of last inspection'],['pi','name of the pi'],['co','name of the co'],['count','source of procurement'],['trade','information regarding import'],['signed','signed declaration']]
+const other=[[],[],[['inst','name and address'],['reg','registration number'],['date','date and time'],['venue','venue'],['agenda','item no 1'],['count','proposed']], [['prior','has the toxicity'],['period','time period'],['doses','doses used'],['death','die during'],['dead','how many'],['reason','how many days'],['extra','additional information']], [['member','name'],['gender','gender'],['dob','date of birth'],['ageNow','age as on'],['addr','correspondence address'],['office','telephone office'],['mobile','mobile number'],['home','telephone residence'],['mail','email'],['inst','member of the iaec']]]
+let cache={},positions={},current=0,token=0,view,selected,libs
+function lib(src){return new Promise((ok,no)=>{let s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('PDF tools blocked. Use the hosted application for PDF tools.'));document.head.append(s)})}
+async function dependencies(){
+if(!libs)libs=Promise.all([lib('./pdf.min.js'),lib('./pdf-lib.min.js')]).then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='./pdf.worker.min.js'}).catch(e=>{libs=null;throw e})
+await libs}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+function locate(lines,i,d,W,H){
+let a=d===0?anchors[i]:d===1?check:i===0?other[d]:[]
+let out=[]
+for(let [key,phrase] of a||[]){
+let line=lines.find(l=>norm(l.s).includes(norm(phrase)))
+if(!line){if(key==="count"||key==="summary")out.push({key,left:W*(d===2 ? .56 : .74),top:H*(d===2 ? .43 : d===1 ? .79 : key==="count" ? .19 : .42),size:8});continue}
+let left=Math.max(line.end+4,W*.49),top=line.y-8
+if(d===1&&['status','worktype'].includes(key))continue
+if(d===1)left=W*.62
+if(d===2&&key==='count'){
+let header=lines.filter(l=>norm(l.s).includes('proposed')&&l.x>W*.42&&l.x<W*.69).sort((a,b)=>b.x-a.x)[0]
+left=header?header.x:W*.56;top=(header?header.y:line.y)+34
+}
+if(d===2&&key!=='count'){left=W*.46;top-=3}
+if(d===3)left=W*.83
+if(d===4)left=Math.min(line.end+5,W*.77)
+if(left>W-63){left=W*.73;top+=11}
+out.push({key,left,top,size:8})}
+return out}
+async function loadPDF(file){
+let t=++token,d=doc;if(file){delete reviewed[d];delete positions[d]};view=null;selected=null
+$('sheet').replaceChildren();$('tools').hidden=true;$('loadbox').hidden=d===5;$('guidance').textContent=notes[d];$('original').href=urls[d]||'#';$('confirm').checked=false
+$('pdfmsg').textContent=d===5?'Review the statistical schedule below.':'Opening original PDF…'
+if(d===5)return
+try{
+await dependencies()
+if(!cache[d]||file){
+let buf
+if(file)buf=await file.arrayBuffer()
+else{let res=await fetch(urls[d],{credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error('No template');buf=await res.arrayBuffer()}
+if(buf.byteLength>10000000)throw Error('Select the blank official PDF.')
+let pdf=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false}).promise
+let txt=(await (await pdf.getPage(1)).getTextContent()).items.map(l=>l.str).join(' ')
+if(pdf.numPages!==[7,1,2,1,1][d]||!norm(txt).includes(['formb','checklist','minutes','toxicity','biodata'][d]))throw Error('Template mismatch. Check the blank PDF and version.')
+if(t!==token)return
+cache[d]={pdf,buf};
+}
+let {pdf}=cache[d]
+if(!positions[d]){
+let pages=[]
+for(let i=0;i<pdf.numPages;i++){
+let pg=await pdf.getPage(i+1),v=pg.getViewport({scale:1}),lines=[]
+for(let l of (await pg.getTextContent()).items){
+if(!l.str.trim())continue
+let [x,y]=v.convertToViewportPoint(l.transform[4],l.transform[5]),last=lines.at(-1)
+if(last&&Math.abs(last.y-y)<2&&x-last.end<14&&x>=last.x){last.s+=' '+l.str;last.end=x+l.width}
+else lines.push({s:l.str,x,y,end:x+l.width})
+}
+pages.push(locate(lines,i,d,v.width,v.height))
+}positions[d]=pages}
+if(t!==token)return
+let pg=await pdf.getPage(current+1),v=pg.getViewport({scale:1}),big=pg.getViewport({scale:1.6}),c=document.createElement('canvas')
+c.width=big.width;c.height=big.height
+await pg.render({canvasContext:c.getContext('2d'),viewport:big}).promise
+if(t!==token)return
+view=v;$('sheet').replaceChildren(c);$('tools').hidden=false;$('page').textContent=(current+1)+' / '+pdf.numPages
+$('pdfmsg').textContent='Check every page. Positions are estimated from the PDF text. Select a field and click to place it if missing. The appended schedule holds complete answers.'
+paint()
+}catch(e){if(t===token)$('pdfmsg').textContent=String(e.message).includes('fetch')?'Automatic loading unavailable. Download the original above, then select it here.':e.message}}
+function content(o,W){
+let value=rows.find(r=>r[0]===o.key)?.[2]||''
+if(!value)return ''
+if(doc===3&&o.left>W*.8)return 'See annex'
+if(o.key==='summary')return 'See annex 8(d)'
+if(o.key==='count')return value
+if(value.length*o.size*.62>W-o.left-23||value.includes('\n')||value.length>34)return 'See annex'
+return value}
+function paint(){
+if(!view)return
+let box=$('sheet');box.querySelectorAll('span').forEach(e=>e.remove())
+for(let o of positions[doc][current]){
+let s=document.createElement('span');s.textContent=content(o,view.width);if(!s.textContent)continue
+s.style.left=o.left/view.width*100+'%';s.style.top=o.top/view.height*100+'%';s.style.fontSize=o.size*box.clientWidth/view.width+'px';s.title=labels[o.key];if(o===selected)s.style.outline='1px solid teal'
+s.onpointerdown=e=>{e.preventDefault();selected=o;$('pick').value=o.key;$('font').value=o.size;s.setPointerCapture(e.pointerId);let X=e.clientX,Y=e.clientY,L=o.left,T=o.top
+s.onpointermove=z=>{o.left=Math.max(0,Math.min(view.width-24,L+(z.clientX-X)*view.width/box.clientWidth));o.top=Math.max(0,Math.min(view.height-16,T+(z.clientY-Y)*view.height/box.clientHeight));s.style.left=o.left/view.width*100+'%';s.style.top=o.top/view.height*100+'%';$('confirm').checked=false;delete reviewed[doc]}
+s.onpointerup=()=>{s.onpointermove=null;paint()}}
+box.append(s)}}
+$('sheet').onclick=e=>{if(!view||e.target.tagName!=='CANVAS'||!$('pick').value)return
+let a=positions[doc][current],key=$('pick').value
+selected={key,left:e.offsetX*view.width/e.target.clientWidth,top:e.offsetY*view.height/e.target.clientHeight,size:Math.min(18,Math.max(5,+$('font').value||9))}
+positions[doc][current]=a.filter(o=>o.key!==key).concat(selected);delete reviewed[doc];$('confirm').checked=false;paint()}
+$('font').onchange=()=>{if(selected){selected.size=Math.min(18,Math.max(5,+$('font').value||9));delete reviewed[doc];$('confirm').checked=false;paint()}}
+$('remove').onclick=()=>{positions[doc][current]=positions[doc][current].filter(o=>o!==selected);selected=null;delete reviewed[doc];$('confirm').checked=false;paint()}
+$('reset').onclick=()=>{delete positions[doc];delete reviewed[doc];loadPDF()}
+$('prev').onclick=()=>{if(current){current--;loadPDF()}}
+$('next').onclick=()=>{if(current+1<cache[doc].pdf.numPages){current++;loadPDF()}}
+$('upload').onchange=e=>{let f=e.target.files[0];if(f){current=0;delete cache[doc];loadPDF(f)}e.target.value=''}
+$('which').onchange=()=>{doc=$('which').selectedIndex;current=0;schedule();loadPDF()}
+window.addEventListener('resize',paint)
+$('export').onclick=async()=>{
+let ver=version,d=doc
+try{
+if(!R||!$('confirm').checked)throw Error('Review the calculation and tick the confirmation before exporting.')
+if(d<5&&!view)throw Error('Open the correct PDF first.')
+if([0,1,2,5].includes(d)&&!mapped(x,R,d).valid)throw Error('Enter matching year totals in Protocol > Animal requirements.')
+if(d<3&&!positions[d][d===0?2:0].some(o=>o.key==='count'))throw Error('Place Proposed animals on the prescribed page using the field menu.')
+if(d===0&&!positions[0][2].some(o=>o.key==='summary'))throw Error('Place the 8(d) reference on page 3.')
+await dependencies()
+let pdf=d===5?await PDFLib.PDFDocument.create():await PDFLib.PDFDocument.load(cache[d].buf.slice(0)),font=await pdf.embedFont(PDFLib.StandardFonts.Helvetica)
+let blue=PDFLib.rgb(.02,.17,.4)
+if(d<5)pdf.getPages().forEach((pg,i)=>{
+let {width,height}=pg.getSize()
+for(let o of positions[d][i]){let text=content(o,width);if(!text)continue
+if(o.left+font.widthOfTextAtSize(text,o.size)>width||o.top+o.size>height)throw Error('Move '+labels[o.key]+' inside page '+(i+1))
+pg.drawText(text,{x:o.left,y:height-o.top-o.size*.86,size:o.size,font,color:blue})}})
+let pg,y
+function fresh(){pg=pdf.addPage([595,842]);y=792;pg.drawText('AnimalPower   /   '+$('which').selectedOptions[0].text+'   /   Review annex',{x:40,y,size:13,font,color:blue});y-=29}
+function line(s,size){if(y<48)fresh();pg.drawText(s,{x:40,y,size,font});y-=size+5}
+fresh()
+for(let [k,l,v] of rows){if(y<88)fresh();line(l,10);for(let a of (v||'[pending]').replaceAll('\t',' ').split(/\r?\n/)){let s='';for(let c of a){if(font.widthOfTextAtSize(s+c,10)>507){line(s,10);s=''}s+=c}line(s,10)}y-=6}
+let bytes=await pdf.save()
+let check=await pdfjsLib.getDocument({data:bytes.slice(),isEvalSupported:false}).promise
+if(check.numPages!==pdf.getPageCount())throw Error('Rendered page count changed')
+if(d<3){
+let pn=d===0?3:1
+let txt=(await (await check.getPage(pn)).getTextContent()).items.map(t=>t.str).join(' ')
+if(!txt.split(/\D+/).includes(String(R.total))||d===0&&!txt.includes('See annex 8(d)'))throw Error('Overlay read-back failed. Check the count or justification reference.')
+}
+await check.destroy()
+if(d!==doc||ver!==version||!$('confirm').checked)throw Error('Design changed. Review again.')
+reviewed[d]={ver,bytes};download(new Blob([bytes],{type:'application/pdf'}),'AnimalPower_'+['FormB','Checklist','Minutes','Rodent','Biodata','Statistics'][d]+'.pdf')
+$('pdfmsg').textContent='PDF read-back passed. Verify all fields, attachments and signatures before use.'
+}catch(e){$('pdfmsg').textContent=e.message+(e.message.includes('encode')?' Use Latin characters supported by Helvetica.':'')}}
+$('restore').onchange=async e=>{try{let file=e.target.files[0];if(!file)return;if(file.size>2000000)throw Error()
+let z=JSON.parse(await file.text());if(z.version!==1||!z.x)throw Error()
+let pos={}
+for(let i=0;i<5;i++){let a=z.positions?.[i];if(!Array.isArray(a)||a.length!==[7,1,2,1,1][i])continue
+pos[i]=a.map(page=>page.filter(o=>Object.hasOwn(labels,o.key)&&[o.left,o.top,o.size].every(Number.isFinite)&&o.left>=0&&o.top>=0&&o.size>=5&&o.size<=18))}
+x=Object.fromEntries(ids.map(k=>[k,String(z.x[k]??defaults[k]??'')]))
+view=null;positions=pos;sync();tab(0)
+}catch{alert('Invalid project file')}e.target.value=''}
+const reviewed={}
+function zip(files){
+let parts=[],index=[],at=0,size=0
+function pack(...values){let a=[];for(let [v,n] of values)for(let j=0;j<n;j++)a.push(v>>>(8*j)&255);return a}
+for(let [name,b] of Object.entries(files)){
+let bytes=typeof b==='string'?new TextEncoder().encode(b):b,n=[...name].map(c=>c.charCodeAt(0)),crc=-1
+for(let c of bytes){crc^=c;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+let h=pack([20,2],[0,2],[0,2],[0,2],[33,2],[~crc,4],[bytes.length,4],[bytes.length,4],[n.length,2],[0,2])
+let entry=new Uint8Array([80,75,3,4,...h,...n])
+let dir=new Uint8Array([80,75,1,2,20,0,...h,...Array(10).fill(0),...pack([at,4]),...n])
+parts.push(entry,bytes);index.push(dir);at+=entry.length+bytes.length;size+=dir.length}
+let end=new Uint8Array([80,75,5,6,...pack([0,4],[index.length,2],[index.length,2],[size,4],[at,4],[0,2])])
+let out=new Uint8Array(at+size+end.length),i=0;for(let a of [...parts,...index,end]){out.set(a,i);i+=a.length}return out}
+function office(kind,items){
+let word=kind==='docx',root=word?'word':'xl',main=word?'document':'workbook',type=word?'wordprocessingml':'spreadsheetml',ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',sheet=ns+'spreadsheetml/2006/main',mime='application/vnd.openxmlformats-officedocument.'
+let xml=t=>esc(t).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')
+let refs=(t,target)=>'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+t+'" Target="'+target+'"/></Relationships>'
+let path=root+'/'+main+'.xml',files={'_rels/.rels':refs('officeDocument',path),'[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/'+path+'" ContentType="'+mime+type+'.'+(word?'document':'sheet')+'.main+xml"/>'+(word?'':'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+mime+'spreadsheetml.worksheet+xml"/>')+'</Types>'}
+if(word)files[path]='<w:document xmlns:w="'+ns+'wordprocessingml/2006/main"><w:body>'+items.map(([l,v])=>'<w:p><w:pPr><w:keepNext/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="126659"/></w:rPr><w:t>'+xml(l)+'</w:t></w:r></w:p>'+String(v).split('\n').map(t=>'<w:p><w:r><w:t xml:space="preserve">'+xml(t)+'</w:t></w:r></w:p>').join('')).join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>'
+else{
+files[path]='<workbook xmlns="'+sheet+'" xmlns:r="'+rel+'"><sheets><sheet name="Review" sheetId="1" r:id="rId1"/></sheets></workbook>'
+files['xl/_rels/workbook.xml.rels']=refs('worksheet','worksheets/sheet1.xml')
+files['xl/worksheets/sheet1.xml']='<worksheet xmlns="'+sheet+'"><cols><col min="1" max="1" width="40" customWidth="1"/><col min="2" max="2" width="95" customWidth="1"/></cols><sheetData>'+items.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>'<c r="'+(j?'B':'A')+(i+1)+'" '+(typeof v==='number'?'t="n"><v>'+v+'</v>':'t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData></worksheet>'}
+return zip(files)}
+function report(kind){
+try{
+if(!R||!$('confirm').checked)throw Error('Review and confirm the current record.')
+if([0,1,2,5].includes(doc)&&!mapped(x,R,doc).valid)throw Error('Reconcile years with total enrolment first.')
+let items=[['AnimalPower v1.3-rc.1',$('which').selectedOptions[0].text+' - review only'],...rows.map(([key,l,v])=>[l,key==='count'?R.total:v||'[pending]'])]
+if([0,1,2,5].includes(doc))items.push(['Units per arm for analysis',R.n],['Power (fraction)',R.p],['Animals per arm',R.per],['Maximum specimens',R.spec],['Technical measurements',R.wells])
+let name='AnimalPower_'+['FormB','Checklist','Minutes','Rodent','Biodata','Statistics'][doc],bytes
+if(kind==='zip'){
+let files={'Review.docx':office('docx',items),'Review.xlsx':office('xlsx',items)},names=['FormB','Checklist','Minutes','Rodent','Biodata','Statistics']
+for(let [id,r] of Object.entries(reviewed))if(r.ver===version)files[names[id]+'.pdf']=r.bytes
+if(!files[names[doc]+'.pdf'])throw Error('First generate the current populated PDF. ZIP includes all PDFs generated since the last input change.')
+files['Contents.txt']='Review package only. Check signatures, attachments and missing forms. Word and Excel cover the selected record. Included files: '+Object.keys(files).join(', ')
+bytes=zip(files)
+}else bytes=office(kind,items)
+download(new Blob([bytes],{type:kind==='zip'?'application/zip':'application/vnd.openxmlformats-officedocument.'+(kind==='docx'?'wordprocessingml.document':'spreadsheetml.sheet')}),name+'.'+kind)
+$('pdfmsg').textContent='Review export prepared. Word and Excel contain the selected schedule, not facsimiles.'
+}catch(e){$('pdfmsg').textContent=e.message}}
+
+sync();tab(0)
+function quickPower(design, n1, n2, alpha, effect, means, sd) {
+  if (design === 'two') {
+    const effectiveN = 1 / (1 / n1 + 1 / n2);
+    return power(effectiveN, 1, effect, alpha, 1, n1 + n2 - 2);
+  }
+  if (design === 'paired') return power(n1, 1, effect, alpha);
+  const mean = means.reduce((sum, v) => sum + v, 0) / means.length;
+  const f = Math.sqrt(means.reduce((sum, v) => sum + (v - mean) ** 2, 0) / means.length) / sd;
+  return power(n1, means.length, f, alpha);
+}
+
+function initQuickCheck() {
+  const get = key => document.getElementById('quick-' + key);
+  const guidance = {
+    two: 'Use for a continuous outcome with independent arms and a common SD. Different group sizes are supported. Use the count expected after losses.',
+    paired: 'Enter the number of independent units expected to contribute both observations. Use the SD of the within-unit differences.',
+    anova: 'This checks the overall ANOVA for equal group sizes. Enter expected means and a common within-group SD. A specific pairwise contrast needs its own calculation.',
+    binary: 'For equal-sized arms and sufficiently frequent events, open the full calculator and select Proportions. Supply both expected event rates. Seek a design-specific calculation for rare events or unequal arms.',
+    complex: 'For equal clusters or a linear trend, open the cage, litter or repeated-measure panel below. Otherwise specify the endpoint, model, contrast, time points and correlation or clustering assumptions. Ask for a design-specific calculation. The full calculator supports a balanced 2 × 2 interaction when four independent cells and a common residual SD are appropriate.',
+    precision: 'State the intended precision, feasibility criterion or production target and justify the number of independent units at each stage. If you plan a confirmatory contrast, specify it separately and power it.'
+  };
+  const methods = {two: 'Two-sided pooled two-sample t-test', paired: 'Two-sided paired t-test', anova: 'Balanced one-way ANOVA, global F-test'};
+  let note = '';
+  let fictional = false;
+  const val=k=>get(k).value, hide=(k,b)=>get(k).hidden=b;
+  get('clear').onclick=()=>{get('form').reset();fictional=false;showInputs()};
+  get('convert').onclick=()=>{
+    hide('apply',true);
+    try{
+      const read=k=>{if(!val(k)||!isFinite(+val(k)))throw Error('Complete the means, spread and original sample sizes.');return +val(k)};
+      const pair=val('design')==='paired';
+      const group=i=>{let m=read('m'+i),s=read('s'+i),n=read('c'+i);
+        if(s<=0||!Number.isInteger(n)||n<2)throw Error('Use positive spread and at least two independent units per group.');
+        return [m,s*(val('spread')==='SEM'?Math.sqrt(n):1),n]};
+      let [a,b,c]=group(1),[d,e,f]=pair?[0,0,1]:group(2);
+      let sd=Math.sqrt(((c-1)*b*b+(f-1)*e*e)/(c+f-2)),delta=Math.abs(a-d);
+      if(!Number.isFinite(sd+delta)||sd<=0)throw Error('Check numerical range.');
+      get('estimate').textContent='Observed difference '+delta.toPrecision(5)+' '+val('scale')+' · '+(pair?'Change':'Pooled')+' SD '+sd.toPrecision(5)+' · d '+(delta/sd).toPrecision(5)+'. '+(val('spread')==='SEM'?'SD = SEM × √n. ':'')+(pair?'':'Pooled variance weights each variance by n − 1. ')+'Confirm a biologically meaningful difference separately. Small studies can overestimate effects.';
+      hide('apply',false);get('apply').onclick=()=>{get('sd').value=sd;get('diff').value=delta||'';get('effect-mode').value='raw';$('helper').open=false;showInputs();get('diff').focus()}
+    }catch(e){get('estimate').textContent=e.message}
+  };
+  function resetResult() {
+    note = '';
+    get('result').hidden = true;
+    get('downloads').hidden = true;
+  }
+  function showInputs() {
+    const design = get('design').value;
+    const standard = get('effect-mode').value === 'standard';
+    get('fields').hidden = !methods[design];
+    get('run').disabled = !methods[design];
+    get('guide').textContent = guidance[design] || 'Choose the design used for your primary comparison.';
+    get('n2-wrap').hidden = design !== 'two';
+    get('means-wrap').hidden = design !== 'anova';
+    get('effect-wrap').hidden = design === 'anova';
+    get('diff-wrap').hidden = design === 'anova';
+    get('sd-wrap').hidden = design !== 'anova' && standard;
+    get('diff-label').textContent = standard ? 'Cohen’s d' : 'Meaningful difference';
+    get('sd-label').textContent = design === 'paired' ? 'SD of within-unit differences' : 'Common within-group SD';
+    get('count-label').textContent = {paired:'Complete pairs',anova:'Analysable units per group'}[design] || 'Analysable units in group 1';
+    const pair=design==='paired',detect=val('goal')==='detect',planMode=val('goal')==='plan';
+    hide('first',planMode);hide('n2-wrap',planMode||design!=='two');
+    $('helper').hidden=design==='anova'||detect;
+    for(let k of ['m2','s2','c2'])$('q'+k).hidden=pair;
+    $('qm1text').textContent=pair?'Mean change':'Mean 1';
+    $('qs1text').textContent=pair?'Spread of changes':'Spread 1';
+    get('effect-mode').options[1].textContent=pair?'Standardised paired change (dz)':'Reported Cohen’s d';
+    if(detect&&methods[design]){hide('diff-wrap',true);hide('effect-wrap',true);hide('means-wrap',true);get('guide').textContent=design==='anova'?'For an overall ANOVA, use the full plan with a specified pattern of group means.':get('guide').textContent+' Enter the SD to obtain the detectable difference in original units, or leave it blank for standardised units.';get('run').disabled=!methods[design]||design==='anova';hide('sd-wrap',design==='anova')}
+    hide('apply',true);get('estimate').textContent='';
+    resetResult();
+  }
+  get('form').addEventListener('input', showInputs);
+  get('example').onclick = () => {
+    get("form").reset();const demo = {goal:'check',span:20,design:'two',unit:'Animal',endpoint:'Fictional example · response at day 28',n1:9,n2:9,'effect-mode':'standard',diff:1.466,alpha:.05,target:90,tests:1,source:'Fictional teaching inputs'};
+    Object.entries(demo).forEach(([key,value]) => { get(key).value = value; });
+    fictional = true;
+    showInputs();
+    get('form').requestSubmit();
+  };
+  get('form').onsubmit = event => {
+    event.preventDefault();
+    resetResult();
+    const design = get('design').value;
+    if (!methods[design]) return;
+    const lines = [];
+    const number = (key, min, max, label, integer = false) => {
+      const raw = get(key).value.trim(), value = Number(raw);
+      if (!raw || !Number.isFinite(value) || value < min || value > max || (integer && !Number.isInteger(value))) {
+        throw Error('Enter ' + label + ' (' + min + ' to ' + max + ').');
+      }
+      return value;
+    };
+    try {
+      const endpoint = get('endpoint').value.trim(), unit = get('unit').value;
+      if (!endpoint || !unit) throw Error('Enter the primary outcome and select the independent unit.');
+      const finding=val('goal')==='plan',detect=val('goal')==='detect';if(detect&&design==='anova')throw Error('Specify group means in the planning mode.');let n1 = finding?2:number('n1',2,10000,design === 'paired' ? 'complete pairs' : 'analysable units for the first group',true);
+      let n2 = !finding && design === 'two' ? number('n2',2,10000,'analysable units for the second group',true) : n1;
+      const alpha = number('alpha',.001,.2,'family alpha');
+      const tests = number('tests',1,100,'the count of primary tests',true);
+      const target = number('target',50,99.9,'target power') / 100;
+      const standard = detect?!val('sd'):get('effect-mode').value === 'standard' && design !== 'anova';
+      let means = [], effect = 0, sd;
+      if (design === 'anova') {
+        const values = get('means').value.split(',');
+        means = values.map(Number);
+        if (means.length < 3 || means.length > 20 || values.some(v => !v.trim()) || means.some(v => !Number.isFinite(v) || Math.abs(v) > 1e8) || new Set(means).size < 2) {
+          throw Error('Enter 3 to 20 expected means with at least two different values. Use commas between groups and a decimal point within a value.');
+        }
+      }
+      if (!standard) sd = number('sd',1e-8,1e8,'a positive SD');
+      if (!detect && design !== 'anova') effect = number('diff',1e-8,standard ? 10 : 1e8,standard ? 'a positive Cohen’s d' : 'the absolute meaningful difference') / (sd || 1);
+      const span=number('span',1,50,'sensitivity range')/100, a=alpha/tests, source=val('source').trim();
+      const pair=design==='paired',multi=design==='anova',k=multi?means.length:pair?1:2;
+      const label=pair?'complete pairs':'units per group', pct=p=>(100*p).toFixed(2)+'%', fmt=n=>Number(n.toPrecision(6));
+      if(multi){
+        let avg=means.reduce((s,z)=>s+z,0)/k;
+        effect=Math.sqrt(means.reduce((s,z)=>s+(z-avg)**2,0)/k)/sd
+      }
+      const at=(m,n,d)=>multi?power(m,k,d,a):quickPower(design,m,n,a,d,means,sd);
+      const solve=fn=>{
+        let l=1,h=2;while(fn(h)<target){if(h===10000)return null;l=h;h=Math.min(10000,h*2)}
+        while(h-l>1){let mid=Math.floor((l+h)/2);if(fn(mid)>=target)h=mid;else l=mid}return h
+      };
+      if(detect){
+        let l=0,h=Math.min(10,Math.sqrt(9999/(pair?n1:1/(1/n1+1/n2))));
+        if(at(n1,n2,h)<target)throw Error('Detectable effect exceeds the numerical range. Review the design.');
+        for(let i=0;i<50;i++){let m=(l+h)/2;if(at(n1,n2,m)>=target)h=m;else l=m}
+        effect=h
+      }
+      if(!(effect>0&&effect<=10))throw Error('Check effect and SD. Standardised effects above 10 require specialist review.');
+      const equal=n=>at(n,n,effect), minimum=solve(equal);
+      if(finding){if(!minimum)throw Error('More than 10,000 units per group required. Review your assumptions.');n1=n2=minimum}
+      const result=at(n1,n2,effect), ok=result>=target;
+      const df1=multi?k-1:1,df2=multi?k*(n1-1):pair?n1-1:n1+n2-2;
+      const weight=multi?k*n1:pair?n1:1/(1/n1+1/n2);
+      const metric=multi?'f':pair?'dz':'d';
+      const effectText=metric+' = '+fmt(effect)+(multi?' from means '+means.join(', ')+' and SD '+sd:standard?' (standardised units)':' from difference '+fmt(effect*sd)+' and SD '+sd);
+      const count=pair?n1+' complete pairs':multi?n1+' per group across '+k+' groups':n1+' and '+n2+' units';
+      const mText=minimum?minimum+' '+label+' ('+minimum*k+' independent units in total) at '+pct(equal(minimum))+(minimum>2?'. With '+(minimum-1)+', power is '+pct(equal(minimum-1)):''):'Over 10,000 '+label;
+      const verdict=detect?'Detectable difference at '+pct(target):ok?'Target met under these assumptions':'Below target under these assumptions';
+      const why=multi?'One continuous outcome across equally sized independent groups. This tests whether any mean differs. Plan individual treatment comparisons separately.':pair?'Two observations on the same unit give one change per pair. Use independent changes and their SD.':'Two independently allocated groups with one continuous outcome and a common within-group SD. Unequal counts are allowed for checking.';
+      const assumptions=why+' Assume approximately normal '+(pair?'changes.':'residuals.')+' '+(unit==='Animal'?'Count each independently allocated animal once.':'Use one summary per '+unit.toLowerCase()+' and variability between those summaries. Individual-level cluster models need specialist review.')+' Technical repeats do not increase n.';
+      const scenarios=[1-span,1,1+span].map(r=>{
+        let d=standard?effect*r:effect/r;
+        let value=null,need=null;
+        try{value=at(n1,n2,d);need=solve(n=>at(n,n,d))}catch{}
+        return [standard?metric+' '+fmt(d):'SD '+fmt(sd*r),value===null?'Out of range':pct(value),value===null?'—':need||'>10,000',value]
+      });
+      const fragile=ok&&scenarios.some(r=>r[3]!==null&&r[3]<target);
+      const assess=verdict+'. '+methods[design]+', '+count+' ('+unit+'). '+effectText+'. Prospective power '+pct(result)+' for a target of '+pct(target)+'.';
+      const clarify=(source?'Verify relevance of the cited evidence.':'Provide the source for the effect and variability.')+' Confirm the independent unit, primary comparison and expected losses.'+(fragile?' Power falls below target in a sensitivity scenario.':'');
+      const action=detect?'Compare this threshold with the smallest biologically meaningful effect. Adequacy remains undetermined until that effect is justified.':!source?'Seek supporting evidence before deciding on animal numbers.':!ok?'Review the design and assumptions. Consider the calculated allocation only if the comparison and assumptions remain appropriate.':fragile?'Review the less favourable scenario before accepting the proposed allocation.':'Consider the allocation after verifying the assumptions and welfare provisions.';
+      const title=fictional?'FICTIONAL TEACHING CASE':'IAEC statistical review';
+      const items=[[title+' · AnimalPower 1.3-rc.1',endpoint],['Assessment',assess],['Clarification required',clarify],['IAEC recommendation',action],[pair?'Minimum complete pairs':'Balanced reference allocation',mText+'. Excludes losses.'],['Method and assumptions',assumptions],['Evidence',source||'Pending'],['Calculation','Family alpha '+alpha+', '+tests+' primary test(s), Bonferroni alpha '+a+' per test. Power is per test. F degrees of freedom '+df1+', '+df2+'. Noncentrality '+fmt(weight*effect**2)+'.'],['Sensitivity · input / power / minimum '+label,scenarios.map(row=>row.slice(0,3).join('   /   ')).join('\n')],['Scope','Prospective planning only. This report does not constitute IAEC approval.']];
+      note=items.map(row=>row.join('\n')).join('\n\n');
+      const formula=multi?'k × n × f²':pair?'n × dz²':'d² / (1/n₁ + 1/n₂)';
+      const scripts=(r)=>{
+        const def=multi?'means = '+(r?'c('+means+')':'['+means+']')+'\nsd = '+sd+'\nd = '+(r?'sqrt(mean((means-mean(means))^2))/sd':'np.std(means, ddof=0)/sd'):'d = '+effect;
+        const params=def+'\nn1 = '+n1+'\nn2 = '+n2+'\nalpha = '+alpha+' / '+tests+'\ntarget = '+target+'\nk = '+k+'\n';
+        let b=multi?'k*(m-1)':pair?'m-1':'m+n-2',w=multi?'k*m':pair?'m':'1/(1/m+1/n)';
+        return (r?'':'import numpy as np\nfrom scipy.stats import f, ncf\n')+params+(r?
+        `power_at = function(m,n) {
+  b = ${b}
+  lambda = (${w})*d^2
+  pf(qf(1-alpha, ${df1}, b), ${df1}, b, ncp=lambda, lower.tail=FALSE)
+}
+p = power_at(n1,n2)
+print(p)
+stopifnot(abs(p - ${result}) < 1e-5)
+for(i in 2:10000) if(power_at(i,i)>=target) {print(i); break}
+`:
+        `def power_at(m,n):
+    b = ${b}
+    lam = (${w})*d**2
+    return ncf.sf(f.isf(alpha, ${df1}, b), ${df1}, b, lam)
+p = power_at(n1,n2)
+print(p)
+assert abs(p - ${result}) < 1e-5
+print(next((i for i in range(2,10001) if power_at(i,i)>=target), "over 10000"))
+`)
+      };
+      const py=scripts(false),rs=scripts(true);
+      get('word').onclick=()=>download(new Blob([office('docx',items)]),'AnimalPower-review.docx');
+      get('zip').onclick=()=>download(new Blob([zip({'Review.docx':office('docx',items),'Review.xlsx':office('xlsx',items),'verify.py':py,'verify.R':rs,'Review.txt':note})]),'AnimalPower-review.zip');
+      get('print').onclick=()=>{let el=document.createElement('div');el.id='printout';el.textContent=note;document.body.append(el);document.body.classList.add('printNote');window.print();el.remove();document.body.classList.remove('printNote')};
+      const transfer=!fictional&&!detect&&n1===n2&&unit==='Animal'&&!standard&&source;
+      hide('transfer',!transfer);
+      get('transfer').onclick=()=>{
+        if(!transfer||!confirm('Replace full-plan calculation inputs? Existing protocol fields will remain. Review counts, losses, specimen settings and year totals.'))return;
+        Object.assign(x,{design:multi?'ANOVA':pair?'Paired':'Two groups',mode:finding?'Find sample size':'Find power',available:n1,target:+val("target"),endpoint,unit,SD:sd,difference:multi?1:+val('diff'),means:multi?means.join(','):x.means,alpha,tests,loss:0,evidence:source});
+        sync();$('design-calculator').scrollIntoView()
+      };
+      get('result').innerHTML=`<h2>${fictional?'Teaching example · ':''}${verdict}</h2>
+      <div class="nums"><div><strong>${detect?fmt(effect*(sd||1)):pct(result)}</strong>${detect?(standard?metric+' · standardised':'Difference in outcome units'):'Prospective power'}</div><div><strong>${pct(target)}</strong>Target power</div><div><strong>${minimum||'&gt;10,000'}</strong>Minimum ${label}${pair?'':' · balanced'}</div></div>
+      <p>${esc(mText)}. Excludes losses. ${n1!==n2?'This alternative uses equal allocation.':''}</p>
+      <p class="${!source||fragile||!ok?'warn':'notice'}">${clarify} ${action}</p>
+      <b>${methods[design]}</b><p>${assumptions}</p>
+      <h2>How sensitive is this result?</h2><p>Varying ${standard?'standardised effect':'SD'} by ±${fmt(span*100)}% while keeping other assumptions fixed. These are scenarios, not confidence limits.</p>
+      <table><tr><th>Input</th><th>Power</th><th>Minimum ${label}${pair?'':' · balanced'}</th></tr>${scenarios.map(r=>'<tr>'+r.slice(0,3).map(z=>'<td>'+z+'</td>').join('')+'</tr>').join('')}</table>
+      <details><summary>Verify this calculation</summary><p>${esc(effectText)}. Noncentrality = ${formula}. ${items[7][1]}</p><p>Compare the upper tail of the noncentral F distribution at the central F critical value. Run either script from the ZIP to check power to within 0.00001 and search for the first balanced allocation meeting the target. These scripts have not run on your device.</p><button onclick="tab(3)">View benchmark evidence</button><pre>${esc(py)}</pre><pre>${esc(rs)}</pre></details>
+      <details><summary>Preview the IAEC note</summary><pre>${esc(note)}</pre></details>
+      <small>${transfer?'Transfer uses zero assumed losses. Review the full plan before opening Form B.':'Transfer requires a non-demo balanced animal design, raw outcome inputs and evidence. For other designs review the full plan separately.'}</small>`;
+      const token=encodeURIComponent(JSON.stringify([design,n1,n2,k,a,effect,result]));
+      if(document.createElement){const qrBtn=document.createElement('button');qrBtn.textContent='Create verification QR';
+      const box=document.createElement('div');box.id='qrBox';
+      get('result').append(qrBtn,box);
+      qrBtn.onclick=async()=>{try{
+        if(typeof qrcode==='undefined')await lib('./qrcode.js');
+        const code=qrcode(0,'M');code.addData('https://animalpower.shilbioinformatics.in/#ap12='+token);code.make();
+        box.innerHTML=code.createSvgTag(4,4)+'<p>Anyone with the code can see the design, counts, effect, per-test alpha and calculated power. No names or study text are included. Scanning recomputes power and cannot authenticate the author.</p>';
+        const link=document.createElement('button');link.textContent='Download QR (SVG)';link.onclick=()=>download(new Blob([code.createSvgTag(5,4)],{type:'image/svg+xml'}),'AnimalPower-verification.svg');box.append(link);
+      }catch{box.textContent='QR generation unavailable. Use the verification ZIP.'}};}
+      get('result').hidden=false;get('downloads').hidden=false;get('result').scrollIntoView({block:'start'});return;
+    } catch (error) {
+      lines.push(error.message === 'Effect outside numerical range' ? 'The inputs exceed the supported range. Check that the difference and SD use the same units.' : error.message);
+    }
+    get('result').textContent = lines.join('\n');
+    get('result').hidden = false;
+  };
+  get('save').onclick = () => {
+    if (note) download(new Blob([note + '\n'], {type:'text/plain;charset=utf-8'}),'AnimalPower-IAEC-power-note.txt');
+  };
+}
+
+function summaryPower(type,m,sd,d,r,alpha,target,n){
+ if(![m,sd,d,r,alpha,target,n].every(Number.isFinite)||!Number.isInteger(m)||m<2||m>100||sd<=0||d<=0||r<0||r>.999||alpha<.001||alpha>.2||target<50||target>99.9||n&&(!Number.isInteger(n)||n<2||n>10000))throw Error('Check the effect, SD, correlation and counts.')
+ const summarySD=sd*Math.sqrt(type==='cluster'?(1+(m-1)*r)/m:(1-r)*12/(m*(m*m-1)))
+ const result=plan({mode:'Find sample size',design:'Two groups',unit:'Animal',SD:summarySD,difference:d,tests:1,alpha,target,visits:1,types:0,replicates:1,loss:0})
+ return {summarySD,required:result.n,p:result.p,proposed:n?result.P(n):null}
+}
+$('advForm').oninput=()=>{$('advResult').hidden=true;let s=$('advDesign').value==='slope';
+ $('sizeTitle').textContent=s?'Equally spaced visits per animal':'Animals per cage or litter';
+ $('effectTitle').textContent=s?'Meaningful slope difference per visit interval':'Meaningful difference between arm means';
+ $('corrTitle').textContent=s?'Common within-animal correlation':'Intracluster correlation';
+ $('advHelp').textContent=s?'Use complete, equally spaced observations with common variance and equal pairwise correlation. Fit one slope per animal with time coded 0, 1, 2, … and compare slopes between arms.':'Use equally sized, independent clusters and a common intracluster correlation. Analyse one mean per cluster. Unequal sizes require additional planning.'}
+$('advForm').onsubmit=e=>{e.preventDefault();let out=$('advResult');out.hidden=false
+ try{let mode=$('advDesign').value,m=+$('advM').value,n=+$('advN').value;
+ let {summarySD,required,p,proposed}=summaryPower(mode,m,...['SD','Diff','R','Alpha','Target','N'].map(k=>+$('adv'+k).value))
+ out.textContent=required+(mode==='cluster'?' clusters':' animals')+' per arm, '+(required*2*(mode==='cluster'?m:1))+' animals overall. Power '+(100*p).toFixed(2)+'%.'+(n?' Proposed allocation gives '+(100*proposed).toFixed(2)+'%.':'')+' Summary SD '+summarySD.toPrecision(5)+'. '+(mode==='cluster'?'Variance of a cluster mean = SD² × [1 + (m − 1)ρ] / m.':'Variance of one slope = SD² × (1 − ρ) × 12 / [m(m² − 1)].')+' Here m = '+m+' and ρ = '+$('advR').value+'.'
+ }catch(err){out.textContent=err.message}}
+function specialPlan(kind,effect,m,slope,residual,alpha,target){
+ if(![effect,alpha,target].every(Number.isFinite)||!(alpha>=.001&&alpha<=.2&&target>=.5&&target<=.999&&effect>0))throw Error('Check the effect, alpha and power.');
+ if(kind==='survival'){
+ if(!(m>0&&m<=1)||effect===1||effect>100||effect<.01)throw Error('Use an event fraction in (0, 1] and a hazard ratio from 0.01 to 100 other than 1.');
+ function z(p){let l=0,h=7;for(let i=0;i<48;i++){let mid=(l+h)/2;if(cdf(mid)<p)l=mid;else h=mid}return h}
+ const events=Math.ceil(4*((z(1-alpha/2)+z(target))/Math.log(effect))**2),n=Math.ceil(events/(2*m));
+ if(!Number.isSafeInteger(n)||n>10000)throw Error('Estimated requirement above the supported limit. Review assumptions.');
+ return {events,n}
+ }
+ if(kind!=='trend'||!(Number.isInteger(m)&&m>=2&&m<=100&&slope>=0&&residual>0))throw Error('Use 2–100 visits, nonnegative slope SD and positive residual SD.');
+ const sd=Math.sqrt(slope*slope+12*residual*residual/(m*(m*m-1)));
+ const r=plan({mode:'Find sample size',design:'Two groups',unit:'Animal',SD:sd,difference:effect,tests:1,alpha,target:target*100,visits:1,types:0,replicates:1,loss:0});
+ return {n:r.n,sd,p:r.p}
+}
+$('extraForm').oninput=()=>{const survival=$('specialType').value==='survival';$('hrFields').hidden=!survival;$('trendFields').hidden=survival;$('extraOutput').textContent=''};
+$('extraForm').onsubmit=e=>{e.preventDefault();let o=$('extraOutput'),type=$('specialType').value,sv=type==='survival';
+ try{const v=k=>$(k).value.trim()===''?NaN:Number($(k).value);
+ const r=specialPlan(type,v(sv?'hr':'trendDiff'),v(sv?'fraction':'visitCount'),v('slopeSD'),v('residualSD'),v('specialAlpha'),v('specialTarget')/100);
+ o.textContent=sv?'Approximate requirement of '+r.events+' events. With the supplied event fraction this implies '+r.n+' independent units per arm ('+2*r.n+' total). Confirm event accrual and censoring by simulation before use.':'Independent animals per arm '+r.n+' ('+2*r.n+' total). Power '+(100*r.p).toFixed(2)+'%. SD of fitted slopes '+r.sd.toPrecision(5)+'.'
+ }catch(err){o.textContent=err.message}}
+
+function codedRows(raw){
+ const lines=raw.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
+ if(lines.shift()!=='case_id,total,conflict'||!lines.length)throw Error('Use the exact three-column CSV header and at least one case.');
+ const map=new Map();
+ for(const line of lines){
+ const [id,n,c,...extra]=line.trim().split(',');
+ if(!/^C(?!00)\d{2}-P(?!000)\d{3}$/.test(id)||! /^(NA|[1-9]\d{0,6})$/.test(n)||! /^(0|1|NA)$/.test(c)||extra.length)throw Error('Invalid row. Use C01-P001, a positive integer or NA, then 0, 1 or NA.');
+ if(map.has(id))throw Error('Duplicate code '+id);
+ map.set(id,{n,c})}
+ return map
+}
+function scoreRecords(reference,files){
+ const ref=codedRows(reference),model=new Map(),summary=new Map(),rows=[];
+ for(const file of files)for(const [id,x] of codedRows(file)){
+ if(model.has(id)||!ref.has(id))throw Error('Duplicate or unmatched software code '+id);
+ model.set(id,x)}
+ for(const [id,y] of ref){
+ let x=model.get(id)||{n:'NA',c:'NA'};
+ rows.push([id,y.n,x.n,y.c,x.c,model.has(id)?'present':'missing']);
+ for(const code of ['All',id.slice(0,3)]){
+ if(!summary.has(code))summary.set(code,{cases:0,eligible:0,hits:0,missing:0,unresolved:0,pos:0,neg:0,tp:0,tn:0,absent:0});
+ const s=summary.get(code);s.cases++;if(!model.has(id))s.absent++;
+ if(y.n!=='NA'){s.eligible++;if(x.n===y.n)s.hits++;if(x.n==='NA')s.missing++}
+ if(y.c==='1'){s.pos++;if(x.c==='1')s.tp++}
+ if(y.c==='0'){s.neg++;if(x.c==='0')s.tn++}
+ if(y.c!=='NA'&&x.c==='NA')s.unresolved++
+ }}
+ return {summary,rows}
+}
+function wilson(h,n){
+ if(!n)return 'Unavailable';
+ const p=h/n,z=1.95996398454,b=1+z*z/n,m=(p+z*z/(2*n))/b,w=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/b;
+ return [Math.max(0,m-w),Math.min(1,m+w)].map(v=>(100*v).toFixed(1)+'%').join(' – ')
+}
+function initEvaluation(){
+ const out=$('scored'),save=$('saveScore');let epoch=0;
+ function reset(){epoch++;out.textContent='';save.hidden=true;save.onclick=null}
+ $('referenceFile').onchange=$('predFiles').onchange=reset;
+ $('clearScore').onclick=()=>{reset();$('referenceFile').value=$('predFiles').value=''};
+ function display(ref,files,fiction){
+ const {summary,rows}=scoreRecords(ref,files);
+ const rate=(h,n)=>n?h+'/'+n+' ('+(100*h/n).toFixed(1)+'%)':'Unavailable';
+ out.innerHTML='<h2>'+(fiction?'Fictional demonstration':'Local comparison')+'</h2><table style="min-width:740px"><tr><th>Centre</th><th>Cases</th><th>Exact total</th><th>95% interval</th><th>Missing total¹</th><th>Conflict sensitivity</th><th>Conflict specificity</th></tr>'+Array.from(summary,([code,s])=>'<tr>'+[code,s.cases,rate(s.hits,s.eligible),wilson(s.hits,s.eligible),s.missing,rate(s.tp,s.pos),rate(s.tn,s.neg)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>';
+ const a=summary.get('All');
+ out.innerHTML+='<p>¹ Missing predictions among numeric reference totals. Missing software records '+a.absent+'. Indeterminate reference totals '+(a.cases-a.eligible)+'. Indeterminate reference conflicts '+(a.cases-a.pos-a.neg)+'. Missing flags among assessable conflicts '+a.unresolved+'.</p>';
+ save.hidden=false;save.onclick=()=>download(new Blob(['case_id,ref_total,app_total,ref_conflict,app_conflict,record\n'+rows.map(r=>r.join(',')).join('\n')+'\n'],{type:'text/csv'}),(fiction?'DEMO-':'')+'AnimalPower-comparison.csv')
+ }
+ $('sampleScore').onclick=()=>{$('clearScore').click();let h='case_id,total,conflict\n';display(h+'C01-P001,20,0\nC01-P002,12,1\nC02-P001,8,0\nC02-P002,NA,1',[h+'C01-P001,20,0\nC01-P002,16,1\nC02-P002,NA,0'],true)};
+ $('scoreFiles').onclick=async()=>{reset();let seq=epoch;
+ try{let f=$('referenceFile').files[0],ps=[...$('predFiles').files];if(!f||!ps.length||ps.length>100||[f,...ps].some(x=>x.size>500000))throw Error('Select one reference and 1–100 software files under 500 kB each.');
+ let [r,...p]=await Promise.all([f,...ps].map(x=>x.text()));if(seq===epoch)display(r,p,false)
+ }catch(e){if(seq===epoch)out.textContent=e.message}}
+}
+initEvaluation()
+
+function assessForm(pages,name){
+ const full=pages.join(' '),match=full.match(/(?:\b\d+\s*\.\s*)?A\s*\.\s*Animals required\b/i);
+ if(!match)throw Error('Animal requirement section not located. Check text or OCR locally.');
+ const start=match.index, section=full.slice(start,start+2600).split(/number of days each|duration of housing|B\s*\.\s*Rationale/i)[0];
+ const page=i=>full.slice(0,i).length===0?1:pages.reduce(([p,offset],s)=>[offset+s.length<i?p+1:p,offset+s.length+1],[1,0])[0];
+ const patterns=[/total\s*[-–:]\s*[a-z ]+\((\d+)\)/i,/number to be used\s*[:–-]\s*\d+\s*animals\s*for each[^=]{0,32}=\s*(\d+)/i,/total number of animals required\s*[:–-]*\s*(\d+)\b/i,/number to be used\s*[:–-]\s*(\d+)\b/i,/animals required\s*[:–-]*\s*(\d+)\s*(?:\([a-z ]+\)\s*)?(?:SPF|rabbits?|rats?|mice)/i,/total\s*[-–:]?\s*(?:[a-z ]{2,28}\s*\()?([0-9]+)\)?(?=\s*(?:rabbits?|mice|rats?|$|total|\d+\s+total))/i];
+ let found=patterns.map(p=>section.match(p)).find(Boolean);
+ if(found&&/^\s*(?:(?:animals?|mice|rats?|rabbits?)\s+)?(?:for each|per group|per arm|per year)/i.test(section.slice(found.index+found[0].length,found.index+found[0].length+26))&&!found[0].includes('='))found=null;
+ const total=found?+found[1]:null;
+ const animal=section.match(/\b(rabbits?|mice|mouse|rats?|mus musculus|guinea pigs?|dogs?|goats?)\b/i)?.[1]||'species unconfirmed';
+ const countPage=page(start+(found?.index||0)+(found?.[0].length||0)),evidence=[['Allocation',countPage,section.slice(Math.max(0,(found?.index||0)-22),(found?.index||0)+145)]];
+ function field(label,re){let m=full.match(re);if(!m)return null;evidence.push([label,page(m.index),full.slice(Math.max(0,m.index-24),m.index+m[0].length+42)]);return m[1]||m[0]}
+ const target=field('Power statement',/\bpower\s*(?:level of|of|\([^)]*\))?\s*[=:]?\s*(0?\.\d+|\d+\s*%)/i);
+ const alpha=field('Alpha',/(?:alpha(?: level)?|error probability\s*\(α\)|α)\s*(?:of|=|:)?\s*(0?\.\d+)/i);
+ const d=field('Standardised difference',/(?:effect size\s*\(d\)|Cohen.?s d)\s*[:=]?\s*(\d*\.\d+)/i);
+ const group=field('Group size',/(?:n\s*=\s*)?(\d+)\s+(?:(?:animals?|rabbits?|mice|rats?)\s+)?(?:minimum\s+)?per\s+(?:treatment\s+)?group/i);
+ let finding=[],ask=[],action='Request the primary outcome, planned comparison, meaningful difference, variability and source before judging adequacy.';
+ const production=field('Purpose',/antisera collection|antibody production|production of (?:antibodies|antisera)/i);
+ const time=field('Time structure',/terminal time points|dissolution kinetics|\btime points?\s*\(hours?\)/i);
+ const multi=field('Dependence',/two bleeding site|sites? per animal|F1 offspring|littermates/i);
+ const extra=field('Allowance',/added extra|extra animal per|allowance for attrition/i);
+ const arms=field('Treatment groups',/(\d+)\s+individual treatment groups/i);
+ const ctrl=field('Control count',/(\d+) animals in control group/i);
+ const conflict=!!(arms&&ctrl&&group&&total&&+arms*+group+(+ctrl)!==total);
+ if(production){finding.push('A production objective is described. Comparative power may be inapplicable.');ask.push('Specify the yield or success criterion, alternatives and whether related submissions share animals.');action='Review the minimum production requirement separately from any planned comparison.'}
+ if(time){finding.push('A time course is described. The total cannot establish precision at each time point.');ask.push('Separate distinct terminal cohorts from repeat observations and state the precision required at each time point.');action='Review the cohort table and precision rationale. Require separate support for confirmatory comparisons.'}
+ if(multi){finding.push('Potentially dependent observations were identified.');ask.push('Specify the assignment unit and how within-animal or family dependence enters the analysis.')}
+ if(extra)ask.push('Reconcile the extra allowance with enrolled and analysable counts.');
+ if(group)finding.push('A group size of '+group+' is mentioned. Verify it for each contrast.');
+ if(target)finding.push('Power statement '+target+(alpha?', alpha '+alpha:'')+(d?', d '+d:'')+'.');
+ if(target&&!d)ask.push('Provide the calculation output, source means and SDs, test direction and comparison adjustments.');
+ if(!target&&!time&&!production)ask.push('Identify the primary endpoint, analysis and target power or explain the exploratory objective.');
+ if(d&&target&&alpha&&group){
+ let g=+group,al=+alpha,eff=+d,goal=target.includes('%')?parseFloat(target)/100:+target;
+ if(g>=2&&g<=10000&&eff>0&&eff<=10&&al>=.001&&al<=.2&&goal>=.5&&goal<=.999){
+ try{let f=n=>power(n,2,eff/2,al),p=f(g),h=2,l=1;while(f(h)<goal&&h<10000){l=h;h=Math.min(h*2,10000)}while(h-l>1){let m=Math.floor((l+h)/2);if(f(m)>=goal)h=m;else l=m}
+ finding.push('Illustrative only. Assuming independent equal groups, one two-sided pooled t-test, alpha '+al+' and d = '+eff+', '+g+' per arm gives '+(100*p).toFixed(2)+'% power.'+(f(h)>=goal?' Minimum for '+(goal*100).toFixed(1)+'% is '+h+' analysable units per arm.':'')+' This does not establish protocol-wide power.')}catch{}
+ }
+ ask.push('Check sidedness, allocation, dependencies and whether the stated effect applies to each comparison.');action='Verify each comparison in the calculator and reconcile the allocation before review.'}
+ if(conflict){finding.unshift('Allocation discrepancy. The narrative implies '+arms+' × '+group+' + '+ctrl+' = '+(+arms*+group+(+ctrl))+' if the stated sizes apply to every arm.');action='Reconcile the narrative and table before considering animal numbers.'}
+ if(!total)action='Confirm a legible allocation table before proceeding.';
+ return {name,conflict,total,animal,countPage,evidence,target,alpha,d,group,assessment:(total?'Candidate total '+total+' ('+animal+'), PDF p. '+countPage+'. ':'Total unresolved. ')+finding.join(' '),clarify:ask.join(' ')||'Confirm independent units and study objective.',action,status:!total?'Check count':conflict?'Resolve discrepancy':production?'Production rationale':time?'Cohort review':target&&d?'Verify calculation':target?'Check evidence':'Justification needed'}
+}
+async function readPages(file){
+ if(file.size>20000000)throw Error('File exceeds 20 MB.');
+ if(!/\.pdf$/i.test(file.name))throw Error('Select a PDF.');
+ await dependencies();
+ const doc=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableXfa:false}).promise;
+ try{if(doc.numPages>100)throw Error('Limit of 100 pages per PDF.');let pages=[];
+ for(let i=1;i<=doc.numPages;i++){let p=await doc.getPage(i);pages.push((await p.getTextContent()).items.map(t=>t.str).join(' ').replace(/\s+/g,' '));p.cleanup()}
+ return pages}finally{await doc.destroy()}
+}
+function setupReview(){
+ let batch=[];
+ const fields=[['assessment','Assessment'],['clarify','Clarification required'],['action','IAEC recommendation']];
+ function render(){
+ $('reviewList').innerHTML=batch.map((r,i)=>`<details><summary>${i+1}. ${esc(r.name)} · ${esc(r.status)} · ${r.total||'—'} </summary>
+ ${r.evidence.map(([l,p,s])=>'<p class="notice"><b>'+esc(l)+' · PDF p. '+p+'</b><br>'+esc(s)+'</p>').join('')}
+ ${fields.map(([key,l])=>'<label>'+l+'<textarea data-row="'+i+'" data-field="'+key+'">'+esc(r[key])+'</textarea></label>').join('')}
+ <label>Confirmed total (enter after checking the source)<input type=number min=1 step=1 data-row="${i}" data-field="verified" value="${esc(r.verified)}"></label>
+ <button data-open="${i}">Check one comparison</button></details>`).join('');
+ $('codedExport').disabled=$('batchDownload').disabled=!batch.length;
+ $('batchCount').textContent=batch.length?batch.length+(batch.length===1?' file · ':' files · ')+batch.filter(r=>r.total).length+' candidate total(s) · '+batch.filter(r=>r.verified).length+' totals checked':'';
+ }
+ $('reviewList').oninput=e=>{let {row,field}=e.target.dataset;if(!field)return;batch[row][field]=field==='verified'?(/^[1-9]\d*$/.test(e.target.value)?e.target.value:''):e.target.value;
+ $('batchCount').textContent=batch.length+(batch.length===1?' file · ':' files · ')+batch.filter(r=>r.verified).length+' totals checked'};
+ $('reviewList').onclick=e=>{let r=batch[e.target.dataset.open];if(!r)return;
+ if(!confirm('Start a fresh quick check? Save the current result first. Only stated alpha and power will be copied. Verify them and enter the design and group sizes.'))return;
+ $('quick-clear').click();$('quick-alpha').value=r.alpha||'';$('quick-target').value=r.target?(r.target.includes('%')?parseFloat(r.target):100*Number(r.target)):'';
+ $('quick-source').value='';tab(0);$('quick-design').focus()};
+ $('reviewDemo').onclick=async()=>{
+ if(batch.length&&!confirm('Replace the batch with a fictional example?'))return;
+ $('reviewDemo').disabled=true;
+ try{await dependencies();const doc=await PDFLib.PDFDocument.create(),pg=doc.addPage();
+ pg.drawText('Fictional Form B - no application or approval\n7. A. Animals required\nSpecies: Mouse. Number to be used: 16 mice.\n8 animals per group. Power of 80%. Alpha level of 0.05.\nEffect size (d) 1.0.',{x:40,y:740,size:13});
+ const f=new File([await doc.save()],'Fictional demonstration.pdf',{type:'application/pdf'});
+ batch=[assessForm(await readPages(f),f.name)];render();$('reviewList').firstElementChild.open=true;
+ }catch(err){$('demoStatus').textContent=err.message}finally{$('reviewDemo').disabled=false}
+ };
+ $('batchFiles').onchange=async e=>{
+ const files=Array.from(e.target.files);e.target.value='';if(!files.length)return;
+ if(files.length>24)return $('batchCount').textContent='Choose up to 24 files.';
+ if(batch.length&&!confirm('Replace the current reviews? Download the ZIP first to keep your edits.'))return;
+ batch=[];render();$('reviewDemo').disabled=true;e.target.disabled=true;$('batchClear').disabled=true;
+ try{for(let file of files){$('batchCount').textContent='Reading '+(batch.length+1)+' of '+files.length;
+ try{batch.push(assessForm(await readPages(file),file.name))}
+ catch(err){batch.push({name:file.name,status:'Manual review',assessment:'No reliable extraction. '+err.message,clarify:'Provide a searchable PDF or check manually.',action:'Withhold numerical assessment.',evidence:[]})}}}finally{render();$('reviewDemo').disabled=false;e.target.disabled=false;$('batchClear').disabled=false}};
+ $('batchClear').onclick=()=>{batch=[];render()};
+ $('codedExport').onclick=()=>{
+ try{let csv='case_id,total,conflict\n'+batch.map(r=>[r.name.replace(/\.pdf$/i,''),r.total||'NA',r.conflict===undefined?'NA':Number(r.conflict)].join(',')).join('\n')+'\n';
+ if(batch.some(r=>!/^C(?!00)\d{2}-P(?!000)\d{3}\.pdf$/i.test(r.name)))throw Error();
+ codedRows(csv);download(new Blob([csv],{type:'text/csv'}),'AnimalPower-1.3-coded.csv')
+ }catch{$('batchCount').textContent='Use unique coded PDF names such as C01-P001.pdf. Coded export contains original predictions only.'}};
+ $('batchDownload').onclick=()=>{let files={},all=[];
+ batch.forEach((r,i)=>{const items=[['AnimalPower 1.3 · IAEC review draft',r.name],['Screening flag',r.status],['Candidate total',r.total||'Unresolved'],['Reviewer-confirmed total',r.verified||'Pending'],...fields.map(([key,l])=>[l,r[key]]),['Scope','Rule-based screening only. Verify against the original. No approval implied.']];
+ files['Review-'+String(i+1).padStart(2,'0')+'.docx']=office('docx',items);all.push(...items)});
+ files['Committee.xlsx']=office('xlsx',all);download(new Blob([zip(files)],{type:'application/zip'}),'AnimalPower-IAEC.zip')};
+ $('paper').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';$('extract').textContent='Reading locally…';
+ try{let ps=await readPages(f);$('extract').textContent=ps.flatMap((p,i)=>Array.from(p.matchAll(/.{0,56}(?:\bSEM\b|\bSD\b|standard deviation|standard error|±|\bdoi\b|effect size).{0,64}/gi),m=>'p. '+(i+1)+'  '+m[0])).slice(0,35).join('\n\n')||'No searchable evidence found. Inspect source manually.'}catch(err){$('extract').textContent=err.message}}
+}
+if(typeof $('batchFiles').addEventListener==='function')setupReview()
+
+if (typeof document.getElementById('quick-form').addEventListener === 'function') initQuickCheck();
+if(typeof location!=='undefined'&&location.hash==='#evaluation')tab(5);
+if(typeof location!=='undefined'&&location.hash==='#review')tab(4);
+if(typeof location!=='undefined'&&location.hash.startsWith('#ap12=')){
+ const panel=$('replayed');panel.hidden=false;
+ try{
+ let [t,n,m,k,a,d,p]=JSON.parse(decodeURIComponent(location.hash.slice(6)));
+ if(!['two','paired','anova'].includes(t)||![n,m,k].every(Number.isInteger)||Math.min(n,m)<2||Math.max(n,m)>10000||!(t==='two'?k===2:t==='paired'?k===1&&m===n:k>=3&&k<=20&&m===n)||![a,d,p].every(Number.isFinite)||a<.000009999||a>.2||d<=0||d>10||p<0||p>1)throw Error();
+ let v=t==='anova'?power(n,k,d,a):quickPower(t,n,m,a,d);
+ panel.textContent='Recalculated power '+(100*v).toFixed(3)+'% · '+(Math.abs(p-v)<1e-5?'Matches encoded value':'Mismatch')+' · '+t+' · '+(t==='two'?n+' and '+m:t==='paired'?n+' pairs':k+' groups of '+n)+' · per-test alpha '+a+' · standardised effect '+d+'. Check the assumptions separately. This code does not certify authorship or approval.';
+ }catch{panel.textContent='Invalid verification data.'}
+}
+</script></html>

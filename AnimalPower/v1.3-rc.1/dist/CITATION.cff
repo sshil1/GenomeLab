@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the exact release candidate and the models used."
+title: "AnimalPower: study planning, IAEC screening and multicentre evaluation"
+type: software
+authors:
+  - family-names: Shil
+    given-names: Sharadindu
+version: 1.3.0-rc.1
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/sshil1/GenomeLab"
+url: "https://animalpower.shilbioinformatics.in/"
